@@ -1,0 +1,40 @@
+<template>
+  <button
+  >
+    <slot></slot>
+  </button>
+</template>
+
+<script>
+export default {
+  
+}
+</script>
+
+<style scoped>
+  button {
+    font-family: 'Jura', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 500;
+    padding: 3px 10px 5px 10px;
+    margin: 0 25px;
+    border: 3px solid #535886;
+    color: #535886;
+    border-radius: 20px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: 0.2s;
+  }
+  button:hover {  
+    border: 3px solid orange;
+  }
+  
+  button:focus   {
+    outline: none;
+  }
+
+  button:active {
+    color: #f3f3f3;
+    background-color: orange;
+  }
+</style>
