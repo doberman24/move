@@ -5,14 +5,15 @@
       class="main-menu"
     >
       <input-block>Исходный сайт</input-block>
-      <buttons-block />
+      <buttons-block @check="chekDomain" />
       <input-block>Целевой сайт</input-block>
     </form>
     <section class="response">
-      <response-block />
-      <response-block />
-      <response-block />
-      <response-block />
+      <response-block 
+        v-for="(value, key) in result"
+        :key="key"
+        :info="value" 
+      />
     </section>
   </main>
 </template>
@@ -21,8 +22,26 @@
 import InputBlock from '@/components/InputBlock';
 import ButtonsBlock from '@/components/ButtonsBlock';
 import ResponseBlock from '@/components/ResponseBlock';
+import { data, dataFull } from '@/components/data/data';
 export default {
-  components: {InputBlock, ButtonsBlock, ResponseBlock}
+  components: {InputBlock, ButtonsBlock, ResponseBlock},
+  data() {
+    return {
+      result: data,
+    }
+  },
+  methods: {
+    chekDomain(item) {
+      Object.keys(item).map((infoBlock) => {
+        Object.keys(item[infoBlock]).map((infoItem) => {
+          this.result[infoBlock][infoItem] = item[infoBlock][infoItem];  
+        })
+      })
+    },
+    copySite(item) {
+      console.log(item);
+    },
+  }
 }
 </script>
 
@@ -33,6 +52,7 @@ main {
   align-items: center;
   margin-top: 25px;
   gap: 25px;
+  margin-bottom: 100px;
 }
 
 .main-menu {
@@ -50,7 +70,7 @@ main {
 .response {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  grid-template-rows: repeat(2, 1fr);
+  grid-template-rows: min-content min-content;
   width: 1200px;
   gap: 20px;
 }

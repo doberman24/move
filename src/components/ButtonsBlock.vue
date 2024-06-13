@@ -1,15 +1,44 @@
 <template>
   <fieldset>
-    <ButtonElement>Проверка</ButtonElement>
-    <ButtonElement>Копирование</ButtonElement>
-    <ButtonElement>Перенос</ButtonElement>
+    <ButtonElement
+      @click="startChek"
+    >
+      Проверка
+    </ButtonElement>
+    <ButtonElement
+      @click="startCopy"
+    >
+      Копирование
+    </ButtonElement>
+    <ButtonElement
+      @click="startMove"
+    >
+      Перенос
+    </ButtonElement>
   </fieldset>
 </template>
 
 <script>
 import ButtonElement from '@/components/ui/ButtonElement';
 export default {
-  components: {ButtonElement}
+  components: {ButtonElement},
+  methods: {
+    startChek() {
+      fetch('https://lixit.ru/api')
+      .then(response => {
+        response.json()
+        .then(data => {
+          this.$emit('check', data);
+        });
+      });
+    },
+    startCopy() {
+      this.$emit('copy', 'Копирование');
+    },
+    startMove() {
+      console.log('Перенос');
+    },
+  }
 }
 </script>
 
