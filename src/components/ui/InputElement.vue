@@ -1,9 +1,26 @@
 <template>
-  <input type="text">
+  <input 
+    type="text"
+    v-model="dataInput"
+    @input="checkInput"
+  >
 </template>
 
 <script>
-export default {
+export default { 
+  props: {
+    t_domain: String,
+  },
+  data() {
+    return {
+      dataInput: this.t_domain,
+    };
+  },
+  methods: {
+    checkInput() {
+      this.$emit('sendRequest', this.dataInput);
+    }
+  }
     
 }
 </script>

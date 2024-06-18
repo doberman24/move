@@ -1,26 +1,27 @@
 <template>
   <li class="single" :class="{'domain': isDomain, 'site': !isDomain}">
-      <span class="title">{{ title }}:</span>
-      <span class="description" :class="{'files-description': title === 'структура'}">
-        <ul>
-          <li 
-            v-for="(item, count) in description"
-            :key="count"
-          >
-            {{ title !== 'структура' ? item : '' }}
-            <ul class="files"
-              v-if="title === 'структура'">
-              <file-list 
-                v-for="(value, key) in item"
-                :key="key"
-                :title="key"
-                :fileList="value"
-              />
-            </ul>
-          </li>
-        </ul>
-      </span>
-    </li>
+    <span class="title">{{ title }}:</span>
+    <span class="description" :class="{'files-description': title === 'структура'}">
+      <ul v-if="description.length > 0">
+        <li 
+          v-for="(item, count) in description"
+          :key="count"
+        >
+          {{ title !== 'структура' ? item : '' }}
+          <ul class="files"
+            v-if="title === 'структура'">
+            <file-list 
+              v-for="(value, key) in item"
+              :key="key"
+              :title="key"
+              :fileList="value"
+            />
+          </ul>
+        </li>
+      </ul>
+      <span v-else>Нет</span>
+    </span>
+  </li>
 </template>
 
 <script>
@@ -31,6 +32,7 @@ export default {
     title: String,
     description: Array,
     isDomain: Boolean,
+    info: Object | String,
   }
 }
 </script>
@@ -64,6 +66,8 @@ export default {
 }
 .description li {
   padding-bottom: 5px;
+  white-space: nowrap;
+  overflow: auto;
 }
 
 .description {

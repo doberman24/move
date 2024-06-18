@@ -3,7 +3,8 @@
     <h4 v-if="isDomain()">Информация о домене</h4>
     <h4 v-else>Информация о сайте</h4>
     <ul class="info">
-      <response-element 
+      <li v-html="info" class="not-found" v-if="typeof info === 'string'" />
+      <response-element v-else
         v-for="(value, key) in domainInfo"
         :key="key"
         :title="key"
@@ -19,27 +20,18 @@ import ResponseElement from '@/components/ui/ResponseElement'
 export default {
   components: {ResponseElement},
   props: {
-    info: Object,
+    info: Object | String,
   },
   data() {
     return {
       domainInfo: this.info,
     }
   },
-  computed: {
-
-  },
   methods: {
-    getData() {
-      // console.log(this.isDomain());
-    },
     isDomain() {
       if (this.domainInfo['домен']) return true;
       else return false;
     }
-  },
-  mounted() {
-    this.getData();
   },
 }
 </script>
@@ -51,6 +43,7 @@ export default {
   border-radius: 15px;
   color: #535886;
   height: fit-content;
+  overflow: hidden;
 }
 
 .info {
@@ -70,5 +63,13 @@ h4 {
   border-top-right-radius: 15px;
 }
 
+.not-found {
+  font-family: "Play", sans-serif;
+  display: flex;
+  padding: 50px 0 50px 0;
+  align-items: center;
+  font-size: 2rem;
+  color: red;
+}
 
 </style>

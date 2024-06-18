@@ -22,12 +22,17 @@
 import ButtonElement from '@/components/ui/ButtonElement';
 export default {
   components: {ButtonElement},
+  props: {
+    domainOriginal: String,
+    domainTarget: String,
+  },
   methods: {
     startChek() {
-      fetch('https://lixit.ru/api')
+      fetch(`http://localhost:3000?domain_o=${this.domainOriginal}&domain_t=${this.domainTarget}`)
       .then(response => {
         response.json()
         .then(data => {
+          // console.log(data);
           this.$emit('check', data);
         });
       });

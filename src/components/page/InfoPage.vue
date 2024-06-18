@@ -4,9 +4,28 @@
       @submit.prevent  
       class="main-menu"
     >
-      <input-block>Исходный сайт</input-block>
-      <buttons-block @check="chekDomain" />
-      <input-block>Целевой сайт</input-block>
+      <input-block
+        @sendDomain="getSendDomainOrig"
+        @sendLogin="getInputLoginOrig"
+        :t_domain="`lixit.ru`"
+      >
+        Исходный сайт
+      </input-block>
+
+      <buttons-block 
+        @check="chekDomain" 
+        @copy="copySite"
+        :domainOriginal="domainOriginal"
+        :domainTarget="domainTarget"
+      />
+      
+      <input-block
+        @sendDomain="getSendDomainTarg"
+        @sendLogin="getInputLoginTarg"
+        :t_domain="`te-suto.ru`"
+      >
+        Целевой сайт
+      </input-block>
     </form>
     <section class="response">
       <response-block 
@@ -28,18 +47,42 @@ export default {
   data() {
     return {
       result: data,
+      domainOriginal: 'lixit.ru',
+      domainTarget: 'te-suto.ru',
+      loginOriginal: '',
+      loginTarget: '',
     }
   },
   methods: {
     chekDomain(item) {
       Object.keys(item).map((infoBlock) => {
-        Object.keys(item[infoBlock]).map((infoItem) => {
-          this.result[infoBlock][infoItem] = item[infoBlock][infoItem];  
-        })
+        if (typeof item[infoBlock] === 'string') {
+          let domain = item[infoBlock].slice(item[infoBlock].indexOf('site_user') + 10, item[infoBlock].indexOf('not') - 1);
+          let notFound = item[infoBlock].slice(item[infoBlock].indexOf('not'),);
+          item[infoBlock] = item[infoBlock].replace(domain, `<br><strong style="text-transform: uppercase; white-space: nowrap">${domain}</strong>`);
+          item[infoBlock] = item[infoBlock].replace(notFound, `<b style="white-space: nowrap">${notFound}</b>`);
+          this.result[infoBlock] = `<div">${item[infoBlock]}</div>`
+        } else {
+          Object.keys(item[infoBlock]).map((infoItem) => {
+            this.result[infoBlock][infoItem] = item[infoBlock][infoItem];
+          })
+        }
       })
     },
     copySite(item) {
       console.log(item);
+    },
+    getSendDomainOrig(domain) {
+      this.domainOriginal = domain;
+    },
+    getInputLoginOrig(login) {
+      this.loginOriginal = login;
+    },
+    getSendDomainTarg(domain) {
+      this.domainTarget = domain;
+    },
+    getInputLoginTarg(login) {
+      this.loginTarget = login;
     },
   }
 }

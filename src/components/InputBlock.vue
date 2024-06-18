@@ -5,11 +5,14 @@
       <label>
         <input-element
           placeholder="Введите домен"
+          @sendRequest="getSendDomain"
+          :t_domain="t_domain"
         />
       </label>
       <label>
         <input-element 
           placeholder="Введите аккуант"
+          @sendRequest="getInputLogin"
         />
       </label>
     </fieldset>
@@ -20,6 +23,17 @@
 import InputElement from '@/components/ui/InputElement.vue';
 export default {
   components: {InputElement},
+  props: {
+    t_domain: String,
+  },
+  methods: {
+    getSendDomain(domain) {
+      this.$emit('sendDomain', domain);
+    },
+    getInputLogin(login) {
+      this.$emit('sendLogin', login);
+    }
+  }
 }
 </script>
 

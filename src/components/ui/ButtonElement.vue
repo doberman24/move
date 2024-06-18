@@ -13,10 +13,10 @@ export default {
 
 <style scoped>
   button {
-    font-family: 'Jura', sans-serif;
-    font-size: 1.2rem;
+    font-family: 'Comfortaa', sans-serif;
+    font-size: 1rem;
     font-weight: 500;
-    padding: 3px 10px 5px 10px;
+    padding: 8px 10px 5px 10px;
     margin: 0 25px;
     border: 3px solid #535886;
     color: #535886;
