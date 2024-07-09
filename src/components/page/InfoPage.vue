@@ -7,7 +7,8 @@
       <input-block
         @sendDomain="getSendDomainOrig"
         @sendLogin="getInputLoginOrig"
-        :t_domain="`lixit.ru`"
+        :domain="domainOriginal"
+        :isLogin="isOriginalLogin"
       >
         Исходный сайт
       </input-block>
@@ -17,21 +18,28 @@
         @copy="copySite"
         :domainOriginal="domainOriginal"
         :domainTarget="domainTarget"
+        @error="errorHandling"
       />
       
       <input-block
         @sendDomain="getSendDomainTarg"
         @sendLogin="getInputLoginTarg"
-        :t_domain="`te-suto.ru`"
+        :domain="domainTarget"
+        :isLogin="isTargetLogin"
       >
         Целевой сайт
       </input-block>
     </form>
     <section class="response">
-      <response-block 
+      <h1 v-if="error">ОШИБКА</h1>
+      <response-block v-else
+        @checkLogin="onCheckLogin"
         v-for="(value, key) in result"
         :key="key"
+        :nameBlock="key"
         :info="value" 
+        :loginOriginal="loginOriginal"
+        :loginTarget="loginTarget"
       />
     </section>
   </main>
@@ -41,20 +49,27 @@
 import InputBlock from '@/components/InputBlock';
 import ButtonsBlock from '@/components/ButtonsBlock';
 import ResponseBlock from '@/components/ResponseBlock';
-import { data, dataFull } from '@/components/data/data';
+import { data } from '../data/data';
 export default {
   components: {InputBlock, ButtonsBlock, ResponseBlock},
   data() {
     return {
-      result: data,
+      result: {},
       domainOriginal: 'lixit.ru',
       domainTarget: 'te-suto.ru',
       loginOriginal: '',
       loginTarget: '',
+      error: '',
+      isOriginalLogin: false,
+      isTargetLogin: false,
     }
   },
   methods: {
     chekDomain(item) {
+      this.result = data;
+      this.error ='';
+      this.isOriginalLogin = false;
+      this.isTargetLogin = false;
       Object.keys(item).map((infoBlock) => {
         if (typeof item[infoBlock] === 'string') {
           let domain = item[infoBlock].slice(item[infoBlock].indexOf('site_user') + 10, item[infoBlock].indexOf('not') - 1);
@@ -65,25 +80,40 @@ export default {
         } else {
           Object.keys(item[infoBlock]).map((infoItem) => {
             this.result[infoBlock][infoItem] = item[infoBlock][infoItem];
-          })
+          });
         }
       })
     },
+    
+    errorHandling(itemError) {
+      this.error = itemError;
+      console.log(this.error);
+    },
+
     copySite(item) {
       console.log(item);
     },
+
     getSendDomainOrig(domain) {
       this.domainOriginal = domain;
     },
     getInputLoginOrig(login) {
       this.loginOriginal = login;
+      this.isOriginalLogin = false;
     },
+
     getSendDomainTarg(domain) {
       this.domainTarget = domain;
     },
     getInputLoginTarg(login) {
       this.loginTarget = login;
+      this.isTargetLogin = false;
     },
+
+    onCheckLogin(login) {
+      if (this.loginOriginal === login) this.isOriginalLogin = true;
+      if (this.loginTarget === login) this.isTargetLogin = true;
+    }
   }
 }
 </script>

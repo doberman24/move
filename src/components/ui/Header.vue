@@ -5,7 +5,7 @@
         <img src="@/img/logo.png" height="60px" alt="logo" />
       </div>
       <div class="ldap">
-        <p>asamushenkov@support-console.beget</p>
+        <p>@support-console.beget</p>
       </div>
     </nav>
   </header>

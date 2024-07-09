@@ -1,5 +1,6 @@
 <template>
   <input 
+    :class="{'login-correct': isLogin}"
     type="text"
     v-model="dataInput"
     @input="checkInput"
@@ -9,11 +10,12 @@
 <script>
 export default { 
   props: {
-    t_domain: String,
+    domain: String,
+    isLogin: Boolean,
   },
   data() {
     return {
-      dataInput: this.t_domain,
+      dataInput: this.domain,
     };
   },
   methods: {
@@ -45,4 +47,14 @@ input::placeholder {
 input:focus {
   outline: 3px solid orange;
 }
+
+.login-correct {
+  background-color: #eaffea;
+  outline: 3px solid #66dd66;
+}
+.login-correct:focus {
+  outline: 3px solid #66dd66;
+}
+
+
 </style>

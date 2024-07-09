@@ -28,13 +28,23 @@ export default {
   },
   methods: {
     startChek() {
-      fetch(`http://localhost:3000?domain_o=${this.domainOriginal}&domain_t=${this.domainTarget}`)
+      // kuprinn.com              kuprinn
+      // tsxr-volg.ru             svv719ze
+      // romashka-kirillovka.ru   krymgnn9
+      // sitara.com               sitara
+      // фмто.рф                  fmto19
+      // fetch(`http://localhost:3000/api?domain_o=${this.domainOriginal}&domain_t=${this.domainTarget}`)
+      fetch(`http://te-suto.ru/api?domain_o=${this.domainOriginal}&domain_t=${this.domainTarget}`)
       .then(response => {
         response.json()
         .then(data => {
           // console.log(data);
           this.$emit('check', data);
         });
+      })
+      .catch(error => {
+        this.$emit('error', error);
+        // console.log(error);
       });
     },
     startCopy() {
