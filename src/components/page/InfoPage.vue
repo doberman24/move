@@ -1,5 +1,8 @@
 <template>
   <main>
+    <loading 
+      :isLoad="isLoad"
+    />
     <form 
       @submit.prevent  
       class="main-menu"
@@ -19,6 +22,7 @@
         :domainOriginal="domainOriginal"
         :domainTarget="domainTarget"
         @error="errorHandling"
+        @loading="loading"
       />
       
       <input-block
@@ -49,24 +53,27 @@
 import InputBlock from '@/components/InputBlock';
 import ButtonsBlock from '@/components/ButtonsBlock';
 import ResponseBlock from '@/components/ResponseBlock';
+import Loading from '@/components/ui/Loading';
 import { data } from '../data/data';
 export default {
-  components: {InputBlock, ButtonsBlock, ResponseBlock},
+  components: {InputBlock, ButtonsBlock, ResponseBlock, Loading},
   data() {
     return {
       result: {},
-      domainOriginal: 'lixit.ru',
-      domainTarget: 'te-suto.ru',
+      domainOriginal: '',
+      domainTarget: '',
       loginOriginal: '',
       loginTarget: '',
       error: '',
       isOriginalLogin: false,
       isTargetLogin: false,
+      isLoad: false,
     }
   },
   methods: {
     chekDomain(item) {
       this.result = data;
+      // console.log(this.result);
       this.error ='';
       this.isOriginalLogin = false;
       this.isTargetLogin = false;
@@ -84,6 +91,10 @@ export default {
         }
       })
     },
+
+    loading(isLoading) {
+      this.isLoad = isLoading;
+    },
     
     errorHandling(itemError) {
       this.error = itemError;
@@ -92,6 +103,8 @@ export default {
 
     copySite(item) {
       console.log(item);
+      this.isLoad = true;
+      const loading = setTimeout(() => {this.isLoad = false;}, 2000);
     },
 
     getSendDomainOrig(domain) {

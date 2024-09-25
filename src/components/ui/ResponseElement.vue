@@ -1,5 +1,6 @@
 <template>
-  <li class="single" 
+  <li v-show="title !== 'aux'" 
+    class="single" 
     :class="{
       'domain': isDomain, 
       'site': !isDomain, 
@@ -28,12 +29,20 @@
       }"
     >
       <ul v-if="description.length > 0"
-        :class="{'config-db': title === 'php / cgi',}"
+        :class="{
+          'one-line': (title === 'php / cgi') || (title === 'домен') || (title === 'логин'),
+        }"
       >
         <li 
           v-for="(item, count) in description"
           :key="count"
-          :class="{ 'color-highlight': item === 'Есть'}"
+          :class="{ 
+            'color-highlight': item === 'Есть' || cmsYes(),
+            'flags': item === 'VPS',
+            'flags block': item === 'blocked',
+            'color-aux': auxInfo(),
+            'db': db(),
+          }"
         >
           {{ title !== 'структура' ? item : '' }}
           <ul class="files"
@@ -43,6 +52,7 @@
               :key="key"
               :title="key"
               :fileList="value"
+              :cms="cms"
             />
           </ul>
         </li>
@@ -66,6 +76,7 @@ export default {
     isDomain: Boolean,
     isLoginOriginal: Boolean,
     isLoginTarget: Boolean,
+    cms: Boolean,
   },
   methods: {
     begetRecord() {
@@ -79,7 +90,19 @@ export default {
     blockList() {
       if (this.description[0] && this.description[0] === 'В черном списке') return true;
       return false;
-    }
+    },
+    cmsYes() {
+      if (this.description[0] && this.title === 'cms') return true;
+      return false;
+    },
+    auxInfo() {
+      if ((this.description[0] && this.title === 'размер') || (this.description[0] && this.title === 'конфиг бд')) return true;
+      return false;
+    },
+    db() {
+      if (this.description[0] && this.title === 'база данных') return true;
+      return false;
+    },
   },
 }
 </script>
@@ -133,8 +156,21 @@ export default {
   overflow: hidden;
 }
 
-.config-db {
+.one-line {
+  position: relative;
   display: flex;
+  width: 100%;
+}
+
+.flags {
+  font-family: "Jura", sans-serif;
+  color: #0022e4;
+  margin-left: 10%;
+}
+.block {
+  color: red;
+  text-transform: uppercase;
+  font-weight: bold;
 }
 
 /* Выделение правильных параметров */
@@ -174,6 +210,15 @@ export default {
 
 .color-highlight {
   color: #00af00;
+  font-weight: bold;
+}
+
+.db {
+  color: #00af00;
+}
+
+.color-aux {
+  color: #0022e4;
 }
 
 .no-beget-records {

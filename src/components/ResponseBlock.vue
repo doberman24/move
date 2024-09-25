@@ -12,7 +12,7 @@
         :isDomain="isDomain()"
         :isLoginOriginal="isLoginOriginal()"
         :isLoginTarget="isLoginTarget()"
-        :info="info"
+        :cms="cmsYes()"
       />
     </ul>
   </div>
@@ -53,6 +53,13 @@ export default {
       }
       return false;
     },
+    cmsYes() {
+      if((this.currentBlock === 'in-site' || this.currentBlock === 'out-site') && this.domainInfo['cms'][0]) {
+        return true;
+      }
+      return false;
+    },
+
   },
   
 }
