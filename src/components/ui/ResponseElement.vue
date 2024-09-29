@@ -1,5 +1,5 @@
 <template>
-  <li v-show="title !== 'aux'" 
+  <li v-show="title !== 'id'" 
     class="single" 
     :class="{
       'domain': isDomain, 
@@ -72,7 +72,7 @@ export default {
   components: {FileList},
   props: {
     title: String,
-    description: Array,
+    description: Array | String,
     isDomain: Boolean,
     isLoginOriginal: Boolean,
     isLoginTarget: Boolean,

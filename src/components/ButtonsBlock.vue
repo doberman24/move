@@ -45,7 +45,7 @@ export default {
       // fetch(`http://localhost:3000/api?domain_o=${this.domainOriginal}&domain_t=${this.domainTarget}`)
       // fetch(`http://te-suto.ru/api?domain_o=${this.domainOriginal}&domain_t=${this.domainTarget}`)
       
-      fetch('http://localhost:3000/api', {
+       fetch('http://localhost:3000/api', {
       // fetch('https://te-suto.ru/api', {
         method: 'post',
         headers: {

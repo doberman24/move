@@ -39,7 +39,7 @@
       <response-block v-else
         @checkLogin="onCheckLogin"
         v-for="(value, key) in result"
-        :key="key"
+        :key="value.id"
         :nameBlock="key"
         :info="value" 
         :loginOriginal="loginOriginal"
@@ -54,7 +54,6 @@ import InputBlock from '@/components/InputBlock';
 import ButtonsBlock from '@/components/ButtonsBlock';
 import ResponseBlock from '@/components/ResponseBlock';
 import Loading from '@/components/ui/Loading';
-import { data } from '../data/data';
 export default {
   components: {InputBlock, ButtonsBlock, ResponseBlock, Loading},
   data() {
@@ -72,24 +71,10 @@ export default {
   },
   methods: {
     chekDomain(item) {
-      this.result = data;
-      // console.log(this.result);
       this.error ='';
       this.isOriginalLogin = false;
       this.isTargetLogin = false;
-      Object.keys(item).map((infoBlock) => {
-        if (typeof item[infoBlock] === 'string') {
-          let domain = item[infoBlock].slice(item[infoBlock].indexOf('site_user') + 10, item[infoBlock].indexOf('not') - 1);
-          let notFound = item[infoBlock].slice(item[infoBlock].indexOf('not'),);
-          item[infoBlock] = item[infoBlock].replace(domain, `<br><strong style="text-transform: uppercase; white-space: nowrap">${domain}</strong>`);
-          item[infoBlock] = item[infoBlock].replace(notFound, `<b style="white-space: nowrap">${notFound}</b>`);
-          this.result[infoBlock] = `<div">${item[infoBlock]}</div>`
-        } else {
-          Object.keys(item[infoBlock]).map((infoItem) => {
-            this.result[infoBlock][infoItem] = item[infoBlock][infoItem];
-          });
-        }
-      })
+      this.result = item;
     },
 
     loading(isLoading) {

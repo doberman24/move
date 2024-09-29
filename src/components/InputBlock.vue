@@ -9,7 +9,7 @@
           :domain="domain"
         />
       </label>
-      <label class="login">
+      <label>
         <input-element 
           placeholder="Введите аккуант"
           @sendRequest="getInputLogin"
@@ -59,9 +59,5 @@ h2 {
 label {
   width: 100%;
   margin: 5px;
-}
-
-.login {
-  z-index: 2;
 }
 </style>
