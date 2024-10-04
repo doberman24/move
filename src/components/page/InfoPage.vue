@@ -50,7 +50,7 @@
 </template>
 
 <script>
-//ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
+//test
 import InputBlock from '@/components/InputBlock';
 import ButtonsBlock from '@/components/ButtonsBlock';
 import ResponseBlock from '@/components/ResponseBlock';
