@@ -1,7 +1,9 @@
 <template>
 <div :class="{'response-right': isRight === '1', 'response-left': isRight === '0'}">
-  <h1 v-if="error">ОШИБКА</h1>
-  <response-block v-else
+  <loading 
+    :loadModalDomain="loadDomain"
+  />
+  <response-block
     v-for="(value, key) in descriptionBlock"
     :key="value.id"
     :nameBlock="key"
@@ -13,25 +15,25 @@
 
 <script>
   import ResponseBlock from '@/components/ResponseBlock';
+  import Loading from '@/components/ui/Loading';
   export default {
-    components: {ResponseBlock},
+    components: {ResponseBlock, Loading},
     props: {
       descriptionBlock: Object,
-      error: String,
       isRight: String,
       login: String,
     },
     data() {
       return {
+        loadDomain: false,
       }
-    },
-    methods: {
-    },
+    }
   }
 </script>
   
   <style scoped>
 .response-left {
+  position: relative;
   display: grid;
   grid-column: 1 / 2;
   width: 590px;
@@ -39,6 +41,7 @@
   height: fit-content;
 }
 .response-right {
+  position: relative;
   display: grid;
   grid-column: 2 / 3;
   width: 590px;

@@ -44,27 +44,25 @@ export default {
       // .then(items => items.forEach(item => { 
       //   console.log(item);
       // }));
-
+      // this.$emit('check', {});
       let numDomain = {};
 
       this.domains.forEach((item, count) => {
-
         let resData = {
           domain: item,
         };
         let params = new URLSearchParams(resData).toString();
         
-        fetch(`http://localhost:3000/api?domain=${item}`) 
+        // fetch(`http://localhost:3000/api?domain=${item}`) 
         // fetch(`http://te-suto.ru/api?domain=${item}`)
-        
-        //  fetch('http://localhost:3000/api', {
+        fetch('http://localhost:3000/api', {
         // fetch('https://te-suto.ru/api', {
-        //   method: 'post',
-        //   headers: {
-        //     'Content-Type': 'application/x-www-form-urlencoded'
-        //   },
-        //   body: params
-        // })
+          method: 'post',
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded'
+          },
+          body: params
+        })
         .then(response => {
           if (response.status === 200) {
             response.json()

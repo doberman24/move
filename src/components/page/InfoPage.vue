@@ -32,7 +32,8 @@
       </input-block>
     </form>
     <section class="main-field">
-      <full-domain-block 
+      <h1 v-if="error">ОШИБКА</h1>
+      <full-domain-block v-else
         v-for="(value, key) in result"
         :key="key"
         :isRight="key"
@@ -63,9 +64,9 @@ export default {
   },
   methods: {
     chekDomain(item) {
-      this.result = {},
+      this.result = {};
       this.error ='';
-      this.result = item;
+      this.result = item;      
     },
 
     loading(isLoading) {

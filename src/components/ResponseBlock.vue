@@ -3,7 +3,7 @@
     <h4 v-if="isDomain()">Информация о домене</h4>
     <h4 v-else>Информация о сайте</h4>
     <ul class="info">
-      <li v-html="formatDomainInfo()" class="not-found" v-if="typeof domainInfo === 'string'" />
+      <li v-html="formatDomainInfo()" class="not-found" v-if="domainInfo['not-found']" />
       <response-element v-else
         v-for="(value, key) in domainInfo"
         :key="key"
@@ -22,7 +22,7 @@ import ResponseElement from '@/components/ui/ResponseElement'
 export default {
   components: {ResponseElement},
   props: {
-    info: Object | String,
+    info: Object,
     nameBlock: String,
     login: String,
   },
@@ -50,7 +50,7 @@ export default {
       return false;
     },
     formatDomainInfo() {
-      let notDomain = this.domainInfo;
+      let notDomain = this.domainInfo['not-found'];
       let domain = notDomain.slice(notDomain.indexOf('site_user') + 10, notDomain.indexOf('not') - 1);
       let notFound = notDomain.slice(notDomain.indexOf('not'),);
       notDomain = notDomain.replace(domain, `<br><strong style="text-transform: uppercase; white-space: nowrap">${domain}</strong>`);
