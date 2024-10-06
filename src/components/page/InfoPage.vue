@@ -10,8 +10,7 @@
       <input-block
         @sendDomain="getSendDomainOrig"
         @sendLogin="getInputLoginOrig"
-        :domain="domainOriginal"
-        :isLogin="isOriginalLogin"
+        :domain="domains[0]"
       >
         Исходный сайт
       </input-block>
@@ -19,8 +18,7 @@
       <buttons-block 
         @check="chekDomain" 
         @copy="copySite"
-        :domainOriginal="domainOriginal"
-        :domainTarget="domainTarget"
+        :domains="domains"
         @error="errorHandling"
         @loading="loading"
       />
@@ -28,22 +26,19 @@
       <input-block
         @sendDomain="getSendDomainTarg"
         @sendLogin="getInputLoginTarg"
-        :domain="domainTarget"
-        :isLogin="isTargetLogin"
+        :domain="(domains[1])"
       >
         Целевой сайт
       </input-block>
     </form>
-    <section class="response">
-      <h1 v-if="error">ОШИБКА</h1>
-      <response-block v-else
-        @checkLogin="onCheckLogin"
+    <section class="main-field">
+      <full-domain-block 
         v-for="(value, key) in result"
-        :key="value.id"
-        :nameBlock="key"
-        :info="value" 
-        :loginOriginal="loginOriginal"
-        :loginTarget="loginTarget"
+        :key="key"
+        :isRight="key"
+        :descriptionBlock="value" 
+        :error="error"
+        :login="logins[key]"
       />
     </section>
   </main>
@@ -53,28 +48,23 @@
 //test
 import InputBlock from '@/components/InputBlock';
 import ButtonsBlock from '@/components/ButtonsBlock';
-import ResponseBlock from '@/components/ResponseBlock';
+import FullDomainBlock from '@/components/FullDomainBlock';
 import Loading from '@/components/ui/Loading';
 export default {
-  components: {InputBlock, ButtonsBlock, ResponseBlock, Loading},
+  components: {InputBlock, ButtonsBlock, FullDomainBlock, Loading},
   data() {
     return {
       result: {},
-      domainOriginal: '',
-      domainTarget: '',
-      loginOriginal: '',
-      loginTarget: '',
+      domains: [],
+      logins: [],
       error: '',
-      isOriginalLogin: false,
-      isTargetLogin: false,
       isLoad: false,
     }
   },
   methods: {
     chekDomain(item) {
+      this.result = {},
       this.error ='';
-      this.isOriginalLogin = false;
-      this.isTargetLogin = false;
       this.result = item;
     },
 
@@ -94,25 +84,19 @@ export default {
     },
 
     getSendDomainOrig(domain) {
-      this.domainOriginal = domain;
+      this.domains[0] = domain;
     },
     getInputLoginOrig(login) {
-      this.loginOriginal = login;
-      this.isOriginalLogin = false;
+      this.logins[0] = login;
     },
 
     getSendDomainTarg(domain) {
-      this.domainTarget = domain;
+      this.domains[1] = domain;
+      if (domain.length === 0) this.domains.pop();
     },
     getInputLoginTarg(login) {
-      this.loginTarget = login;
-      this.isTargetLogin = false;
+      this.logins[1] = login
     },
-
-    onCheckLogin(login) {
-      if (this.loginOriginal === login) this.isOriginalLogin = true;
-      if (this.loginTarget === login) this.isTargetLogin = true;
-    }
   }
 }
 </script>
@@ -139,7 +123,7 @@ main {
   color: #535886;
 }
 
-.response {
+.main-field {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   grid-template-rows: min-content min-content;

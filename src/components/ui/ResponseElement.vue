@@ -4,16 +4,16 @@
     :class="{
       'domain': isDomain, 
       'site': !isDomain, 
-      'normal-highlight': (isLoginOriginal || isLoginTarget) && title === 'логин' || blockList(),
+      'normal-highlight': isLogin && title === 'логин' || blockList(),
     }"
   >
     <div v-if="
-      (isLoginOriginal || isLoginTarget) && title === 'логин' ||
+      isLogin && title === 'логин' ||
       siteNotLink() ||
       blockList()" 
       
       :class="{
-        'correct-data-border': (isLoginOriginal || isLoginTarget) && title === 'логин',
+        'correct-data-border': isLogin && title === 'логин',
         'incorrect-data-border': siteNotLink() || blockList()
       }"
     ></div>
@@ -74,8 +74,7 @@ export default {
     title: String,
     description: Array | String,
     isDomain: Boolean,
-    isLoginOriginal: Boolean,
-    isLoginTarget: Boolean,
+    isLogin: Boolean,
     cms: Boolean,
   },
   methods: {

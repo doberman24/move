@@ -1,6 +1,6 @@
 <template>
   <fieldset>
-    <ButtonElement :disabled="!domainOriginal"
+    <ButtonElement :disabled="!domains[0]"
       @click="startChek"
     >
       Проверка
@@ -23,56 +23,70 @@ import ButtonElement from '@/components/ui/ButtonElement';
 export default {
   components: {ButtonElement},
   props: {
-    domainOriginal: String,
-    domainTarget: String,
+    domains: Array,
   },
+
   methods: {
-    startChek() {
+    async startChek() {
       // kuprinn.com              kuprinn
       // tsxr-volg.ru             svv719ze
       // romashka-kirillovka.ru   krymgnn9
       // sitara.com               sitara
       // фмто.рф                  fmto19
 
-      let isLoad = true;
-      this.$emit('loading', isLoad);
-      let resData = {
-        domain_o: this.domainOriginal,
-        domain_t: this.domainTarget
-      };
-      let params = new URLSearchParams(resData).toString();
-
-      // fetch(`http://localhost:3000/api?domain_o=${this.domainOriginal}&domain_t=${this.domainTarget}`)
-      // fetch(`http://te-suto.ru/api?domain_o=${this.domainOriginal}&domain_t=${this.domainTarget}`)
+      // let isLoad = true;
+      // this.$emit('loading', isLoad);
       
-       fetch('http://localhost:3000/api', {
-      // fetch('https://te-suto.ru/api', {
-        method: 'post',
-        headers: {
-          'Content-Type': 'application/x-www-form-urlencoded'
-        },
-        body: params
-      })
-      .then(response => {
-        if (response.status === 200) {
-          response.json()
-          .then(data => {
-            this.$emit('check', data);
-            isLoad = false;
-            this.$emit('loading', isLoad);
-          });
-        } else {
-          isLoad = false;
-          this.$emit('loading', isLoad);
-          this.$emit('error', `Error ${response.status}`);
-        }
-      })
-      .catch(error => {
-        this.$emit('error', error);
-        isLoad = false;
-        this.$emit('loading', isLoad);
 
-        // console.log(error);
+      // Promise.all(this.domains.map(item => fetch(`http://localhost:3000/api?domain=${item}`)))
+      // .then(responses => responses)
+      // .then(data => Promise.all(data.map(item => item.json())))
+      // .then(items => items.forEach(item => { 
+      //   console.log(item);
+      // }));
+
+      let numDomain = {};
+
+      this.domains.forEach((item, count) => {
+
+        let resData = {
+          domain: item,
+        };
+        let params = new URLSearchParams(resData).toString();
+        
+        fetch(`http://localhost:3000/api?domain=${item}`) 
+        // fetch(`http://te-suto.ru/api?domain=${item}`)
+        
+        //  fetch('http://localhost:3000/api', {
+        // fetch('https://te-suto.ru/api', {
+        //   method: 'post',
+        //   headers: {
+        //     'Content-Type': 'application/x-www-form-urlencoded'
+        //   },
+        //   body: params
+        // })
+        .then(response => {
+          if (response.status === 200) {
+            response.json()
+            .then(data => {
+              numDomain[count] = data;
+              this.$emit('check', numDomain);
+              // isLoad = false;
+              // this.$emit('loading', isLoad);
+            });
+          } else {
+            // isLoad = false;
+            // this.$emit('loading', isLoad);
+            this.$emit('error', `Error ${response.status}`);
+          }
+        })
+        .catch(error => {
+          this.$emit('error', error);
+          // isLoad = false;
+          // this.$emit('loading', isLoad);
+
+          // console.log(error);
+        });
       });
     },
     startCopy() {

@@ -10,8 +10,7 @@
         :title="key"
         :description="value"
         :isDomain="isDomain()"
-        :isLoginOriginal="isLoginOriginal()"
-        :isLoginTarget="isLoginTarget()"
+        :isLogin="isLogin()"
         :cms="cmsYes()"
       />
     </ul>
@@ -25,8 +24,7 @@ export default {
   props: {
     info: Object | String,
     nameBlock: String,
-    loginOriginal: String,
-    loginTarget: String,
+    login: String,
   },
   data() {
     return {
@@ -39,16 +37,8 @@ export default {
       if (this.domainInfo['домен']) return true;
       return false;
     },
-    isLoginOriginal() {
-      if(this.currentBlock === 'in-domain' && this.loginOriginal === this.domainInfo['логин'][0]) {
-        this.$emit('checkLogin', this.domainInfo['логин'][0]);
-        return true;
-      }
-      return false;
-    },
-    isLoginTarget() {
-      if(this.currentBlock === 'out-domain' && this.loginTarget === this.domainInfo['логин'][0]) {
-        this.$emit('checkLogin', this.domainInfo['логин'][0]);
+    isLogin() {
+      if(this.currentBlock === 'in-domain' && this.login === this.domainInfo['логин'][0]) {
         return true;
       }
       return false;
