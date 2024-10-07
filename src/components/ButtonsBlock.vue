@@ -27,65 +27,77 @@ export default {
   },
 
   methods: {
-    async startChek() {
+    startChek() {
       // kuprinn.com              kuprinn
       // tsxr-volg.ru             svv719ze
       // romashka-kirillovka.ru   krymgnn9
       // sitara.com               sitara
       // фмто.рф                  fmto19
 
-      // let isLoad = true;
-      // this.$emit('loading', isLoad);
+      let isLoad = true;
+      this.$emit('loading', isLoad);
       
-
-      // Promise.all(this.domains.map(item => fetch(`http://localhost:3000/api?domain=${item}`)))
-      // .then(responses => responses)
-      // .then(data => Promise.all(data.map(item => item.json())))
-      // .then(items => items.forEach(item => { 
-      //   console.log(item);
-      // }));
-      // this.$emit('check', {});
-      let numDomain = {};
-
-      this.domains.forEach((item, count) => {
+      Promise.all(this.domains.map(item => {
         let resData = {
           domain: item,
         };
         let params = new URLSearchParams(resData).toString();
-        
-        // fetch(`http://localhost:3000/api?domain=${item}`) 
-        // fetch(`http://te-suto.ru/api?domain=${item}`)
-        fetch('http://localhost:3000/api', {
-        // fetch('https://te-suto.ru/api', {
+        // return fetch(`http://localhost:3000/api?domain=${item}`) 
+        // return fetch(`http://te-suto.ru/api?domain=${item}`)
+        // return fetch('http://localhost:3000/api', {
+        return fetch('http://localhost:3000/api', {
+        // return fetch('https://te-suto.ru/api', {
           method: 'post',
           headers: {
             'Content-Type': 'application/x-www-form-urlencoded'
           },
           body: params
         })
-        .then(response => {
-          if (response.status === 200) {
-            response.json()
-            .then(data => {
-              numDomain[count] = data;
-              this.$emit('check', numDomain);
-              // isLoad = false;
-              // this.$emit('loading', isLoad);
-            });
-          } else {
-            // isLoad = false;
-            // this.$emit('loading', isLoad);
-            this.$emit('error', `Error ${response.status}`);
-          }
-        })
-        .catch(error => {
-          this.$emit('error', error);
-          // isLoad = false;
-          // this.$emit('loading', isLoad);
-
-          // console.log(error);
-        });
+      }))
+      .then(responses => responses)
+      .then(response => Promise.all(response.map(item => {
+        if (item.status === 200) return item.json();
+        else this.$emit('error', `Error ${item.status}`);
+      })))
+      .then(data =>  { 
+        this.$emit('check', data, data.length);
+        isLoad = false;
+        this.$emit('loading', isLoad);
+      })
+      .catch(error => {
+        this.$emit('error', error);
+        isLoad = false;
+        this.$emit('loading', isLoad);
       });
+
+
+// ------- Отправка запроса без Promise.all ----------
+      // this.$emit('check', {});
+      // let numDomain = {};
+
+      // this.domains.forEach((item, count) => {        
+      // fetch(`http://localhost:3000/api?domain=${item}`)
+      // .then(response => {
+      //   if (response.status === 200) {
+      //     response.json()
+      //     .then(data => {
+      //       numDomain[count] = data;
+      //         this.$emit('check', numDomain, count);
+      //         isLoad = false;
+      //         this.$emit('loading', isLoad);
+      //       });
+      //     } else {
+      //       isLoad = false;
+      //       this.$emit('loading', isLoad);
+      //       this.$emit('error', `Error ${response.status}`);
+      //     }
+      //   })
+      //   .catch(error => {
+      //     this.$emit('error', error);
+      //     isLoad = false;
+      //     this.$emit('loading', isLoad);
+      //   });
+      // });
     },
     startCopy() {
       this.$emit('copy', 'Копирование');

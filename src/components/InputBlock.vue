@@ -1,7 +1,7 @@
 <template>
   <fieldset class="input-data">
   <h2><slot></slot></h2>
-    <fieldset class="block-input">
+    <fieldset class="block-input" :disabled="isLoad">
       <label>
         <input-element
           placeholder="Введите домен"
@@ -27,6 +27,7 @@ export default {
   props: {
     domain: String,
     isLogin: Boolean,
+    isLoad: Boolean,
   },
   methods: {
     getSendDomain(domain) {

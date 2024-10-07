@@ -33,7 +33,7 @@
     </form>
     <section class="main-field">
       <h1 v-if="error">ОШИБКА</h1>
-      <full-domain-block v-else
+      <full-domain-block v-else 
         v-for="(value, key) in result"
         :key="key"
         :isRight="key"
@@ -41,6 +41,15 @@
         :error="error"
         :login="logins[key]"
       />
+      <div class="empty-block" v-if="result.length === 1">
+        <div class="empty-title">
+          <div class="empty-caption">
+            <div class="empty-head">-Пусто-</div>
+            <div class="empty-body">Домен не указан</div>
+          </div>
+          <div class="empty-req">Введите название домена в поле ввода</div>
+        </div>
+      </div>
     </section>
   </main>
 </template>
@@ -55,24 +64,27 @@ export default {
   components: {InputBlock, ButtonsBlock, FullDomainBlock, Loading},
   data() {
     return {
-      result: {},
+      result: [],
       domains: [],
       logins: [],
       error: '',
       isLoad: false,
+      dataLength: 0
     }
   },
   methods: {
-    chekDomain(item) {
-      this.result = {};
+    chekDomain(data, len) {
+      this.result = [];
+      this.dataLength = 0;
       this.error ='';
-      this.result = item;      
+      this.result = data;
+      this.dataLength = len;
     },
 
     loading(isLoading) {
       this.isLoad = isLoading;
     },
-    
+
     errorHandling(itemError) {
       this.error = itemError;
       console.log(this.error);
@@ -130,5 +142,42 @@ main {
   grid-template-rows: min-content min-content;
   width: 1200px;
   gap: 20px;
+}
+.empty-block {
+  border: 1px solid #cacaca;
+  border-radius: 15px;
+  height: 100%;
+}
+.empty-title {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  font-family: 'Wix Madefor Display', sans-serif;
+  font-size: 7rem;
+  color: #bbbdd3;
+  height: 100%;
+  text-align: center;
+  background-color: #e3e5f5;
+  border-radius: 15px;
+}
+.empty-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+.empty-head {
+  text-transform: uppercase;
+  font-weight: 700;
+  
+}
+.empty-body {
+  font-size: 4rem;
+}
+.empty-req {
+  width: 70%;
+  font-size: 2rem;
+  text-align: center;
+  margin-top: 50px;
 }
 </style>

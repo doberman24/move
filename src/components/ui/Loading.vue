@@ -1,10 +1,6 @@
 <template>
-  <div 
-    :class="{
-      'modal-active': isLoad,
-      'modal': !loadModalDomain,
-      'modal-domain': loadModalDomain,
-    }"
+  <div class="modal" 
+    :class="{'modal-active': isLoad}"
   >
     <div class="loader">
       <div class="inner one"></div>
@@ -27,16 +23,6 @@ export default {
 
 
 
-.modal-domain {
-  border-radius: 15px;
-  display: none;
-  position: absolute;
-  height: 100%;
-  width: 590px;
-  background-color: rgba(49, 49, 49, 0.6);
-  z-index: 1;
-}
-
 .modal {
   top: 0;
   display: none;
@@ -50,8 +36,7 @@ export default {
   display: flex;
 }
 
-.loader, 
-.loader-domain {
+.loader {
   position: absolute;
   top: calc(50% - 150px);
   left: calc(50% - 150px);
@@ -60,12 +45,6 @@ export default {
   height: 300px;
   border-radius: 50%;
   perspective: 800px;
-}
-.loader-domain {
-  width: 150px;
-  height: 150px;
-  top: calc(50% - 75px);
-  left: calc(50% - 75px);
 }
 
 .inner {

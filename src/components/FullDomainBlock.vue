@@ -1,8 +1,5 @@
 <template>
-<div :class="{'response-right': isRight === '1', 'response-left': isRight === '0'}">
-  <loading 
-    :loadModalDomain="loadDomain"
-  />
+<div :class="{'response-right': isRight === 1, 'response-left': isRight === 0}">
   <response-block
     v-for="(value, key) in descriptionBlock"
     :key="value.id"
@@ -20,7 +17,7 @@
     components: {ResponseBlock, Loading},
     props: {
       descriptionBlock: Object,
-      isRight: String,
+      isRight: Number,
       login: String,
     },
     data() {
