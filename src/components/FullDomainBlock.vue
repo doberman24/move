@@ -12,9 +12,8 @@
 
 <script>
   import ResponseBlock from '@/components/ResponseBlock';
-  import Loading from '@/components/ui/Loading';
   export default {
-    components: {ResponseBlock, Loading},
+    components: {ResponseBlock},
     props: {
       descriptionBlock: Object,
       isRight: Number,

@@ -37,4 +37,15 @@ export default {
     color: #f3f3f3;
     background-color: orange;
   }
+
+button:disabled {
+  opacity: 40%;
+}
+button:disabled:hover,
+button:disabled:active {
+  border-color: inherit;
+  background-color: inherit;
+  color: inherit;
+  cursor: inherit;
+}
 </style>

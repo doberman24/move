@@ -1,5 +1,5 @@
 <template>
-  <input 
+  <input tabindex="1"
     :class="{'login-correct': isLogin}"
     type="text"
     v-model="dataInput"

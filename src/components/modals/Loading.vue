@@ -14,7 +14,6 @@
 export default {
   props: {
     isLoad: Boolean,
-    loadModalDomain: Boolean,
   },
 }
 </script>

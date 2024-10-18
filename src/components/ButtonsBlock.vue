@@ -5,12 +5,12 @@
     >
       Проверка
     </ButtonElement>
-    <ButtonElement
+    <ButtonElement :disabled="!(domains[0] && domains[1])"
       @click="startCopy"
     >
       Копирование
     </ButtonElement>
-    <ButtonElement
+    <ButtonElement :disabled="!(domains[0] && (domains[1] || logins[1]))"
       @click="startMove"
     >
       Перенос
@@ -24,6 +24,7 @@ export default {
   components: {ButtonElement},
   props: {
     domains: Array,
+    logins: Array,
   },
 
   methods: {
@@ -60,7 +61,7 @@ export default {
         else this.$emit('error', `Error ${item.status}`);
       })))
       .then(data =>  { 
-        this.$emit('check', data, data.length);
+        this.$emit('check', data);
         isLoad = false;
         this.$emit('loading', isLoad);
       })
@@ -116,7 +117,7 @@ fieldset {
   gap: 15px;
 }
 
-button:disabled {
+/* button:disabled {
   opacity: 40%;
 }
 button:disabled:hover,
@@ -125,5 +126,5 @@ button:disabled:active {
   background-color: inherit;
   color: inherit;
   cursor: inherit;
-}
+} */
 </style>

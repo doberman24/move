@@ -3,6 +3,22 @@
     <loading 
       :isLoad="isLoad"
     />
+    <copy-start-modal 
+      v-show="showCopyStartModal"
+      :showCopyStartModal="showCopyStartModal"
+      :copyData="copyData"
+      @closeCopyStartModal="showCopyStartModal = false"
+      @showMoveProccess="showMoveProccess = true"
+      @getFileSites="getFileSites"
+      @loading="loading"
+    />
+    <move-process 
+      v-if="showMoveProccess"
+      @closeMoveProccess="showMoveProccess = false"
+      :fSites="fSites"
+      :readyCopyData="readyCopyData"
+    />
+    <question-modal />
     <form 
       @submit.prevent  
       class="main-menu"
@@ -19,6 +35,7 @@
         @check="chekDomain" 
         @copy="copySite"
         :domains="domains"
+        :logins="logins"
         @error="errorHandling"
         @loading="loading"
       />
@@ -41,15 +58,7 @@
         :error="error"
         :login="logins[key]"
       />
-      <div class="empty-block" v-if="result.length === 1">
-        <div class="empty-title">
-          <div class="empty-caption">
-            <div class="empty-head">-Пусто-</div>
-            <div class="empty-body">Домен не указан</div>
-          </div>
-          <div class="empty-req">Введите название домена в поле ввода</div>
-        </div>
-      </div>
+      <empty-block v-if="result.length === 1"/>
     </section>
   </main>
 </template>
@@ -59,9 +68,22 @@
 import InputBlock from '@/components/InputBlock';
 import ButtonsBlock from '@/components/ButtonsBlock';
 import FullDomainBlock from '@/components/FullDomainBlock';
-import Loading from '@/components/ui/Loading';
+import EmptyBlock from '@/components/EmptyBlock';
+import Loading from '@/components/modals/Loading';
+import CopyStartModal from '@/components/modals/CopyStartModal';
+import MoveProcess from '@/components/modals/MoveProcess';
+import QuestionModal from '@/components/modals/QuestionModal.vue';
 export default {
-  components: {InputBlock, ButtonsBlock, FullDomainBlock, Loading},
+  components: {
+    InputBlock, 
+    ButtonsBlock, 
+    FullDomainBlock, 
+    Loading,
+    EmptyBlock,
+    CopyStartModal,
+    MoveProcess,
+    QuestionModal,
+  },
   data() {
     return {
       result: [],
@@ -69,32 +91,27 @@ export default {
       logins: [],
       error: '',
       isLoad: false,
-      dataLength: 0
+      showCopyStartModal: false,
+      showMoveProccess: false,
+      copyData: {},
+      fSites: '',
+      readyCopyData: {},
     }
   },
   methods: {
-    chekDomain(data, len) {
+    chekDomain(data) {
       this.result = [];
-      this.dataLength = 0;
       this.error ='';
       this.result = data;
-      this.dataLength = len;
     },
-
     loading(isLoading) {
       this.isLoad = isLoading;
     },
-
     errorHandling(itemError) {
       this.error = itemError;
       console.log(this.error);
     },
 
-    copySite(item) {
-      console.log(item);
-      this.isLoad = true;
-      const loading = setTimeout(() => {this.isLoad = false;}, 2000);
-    },
 
     getSendDomainOrig(domain) {
       this.domains[0] = domain;
@@ -103,6 +120,7 @@ export default {
       this.logins[0] = login;
     },
 
+
     getSendDomainTarg(domain) {
       this.domains[1] = domain;
       if (domain.length === 0) this.domains.pop();
@@ -110,6 +128,20 @@ export default {
     getInputLoginTarg(login) {
       this.logins[1] = login
     },
+
+    copySite(item) {
+      this.copyData['domain'] = this.domains[1];
+      this.copyData['site'] = this.domains[1];
+      this.copyData['php'] = this.result[0] ? this.result[0]['in-site']['php / cgi'][0].trim() : '';
+      this.copyData['cgii'] = this.result[0] ? this.result[0]['in-site']['php / cgi'][1] ? 'да' : 'нет' : '';
+      this.copyData['login'] = this.logins[1];
+      this.copyData['domain-orig'] = this.domains[0];
+      this.showCopyStartModal = true;
+    },
+    getFileSites(fSiteData, reqCopyData) {
+      this.fSites = fSiteData;
+      this.readyCopyData = reqCopyData;
+    }
   }
 }
 </script>
@@ -142,42 +174,5 @@ main {
   grid-template-rows: min-content min-content;
   width: 1200px;
   gap: 20px;
-}
-.empty-block {
-  border: 1px solid #cacaca;
-  border-radius: 15px;
-  height: 100%;
-}
-.empty-title {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-around;
-  align-items: center;
-  font-family: 'Wix Madefor Display', sans-serif;
-  font-size: 7rem;
-  color: #bbbdd3;
-  height: 100%;
-  text-align: center;
-  background-color: #e3e5f5;
-  border-radius: 15px;
-}
-.empty-caption {
-  display: flex;
-  flex-direction: column;
-  gap: 30px;
-}
-.empty-head {
-  text-transform: uppercase;
-  font-weight: 700;
-  
-}
-.empty-body {
-  font-size: 4rem;
-}
-.empty-req {
-  width: 70%;
-  font-size: 2rem;
-  text-align: center;
-  margin-top: 50px;
 }
 </style>
