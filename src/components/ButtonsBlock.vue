@@ -101,7 +101,7 @@ export default {
       // });
     },
     startCopy() {
-      this.$emit('copy', 'Копирование');
+      this.$emit('copy');
     },
     startMove() {
       console.log('Перенос');

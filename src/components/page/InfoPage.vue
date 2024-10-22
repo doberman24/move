@@ -11,14 +11,26 @@
       @showMoveProccess="showMoveProccess = true"
       @getFileSites="getFileSites"
       @loading="loading"
+      @deployModal="{isDeploy = false; deployData = ''; endDeploy = false}"
     />
     <move-process 
       v-if="showMoveProccess"
       @closeMoveProccess="showMoveProccess = false"
       :fSites="fSites"
       :readyCopyData="readyCopyData"
+      @showQuestModal="questModal = true"
+      :isDeploy="isDeploy"
+      :deployData="deployData"
+      :endDeploy="endDeploy"
     />
-    <question-modal />
+    <question-modal 
+      v-show="questModal"
+      @closeQuestModal="questModal = false"
+      :readyCopyData="readyCopyData"
+      @showMoveProccess="showMoveProccess = true"
+      @deployModal="isDeploy = true"
+      @deployData="getDeplyData"
+    />
     <form 
       @submit.prevent  
       class="main-menu"
@@ -96,6 +108,10 @@ export default {
       copyData: {},
       fSites: '',
       readyCopyData: {},
+      questModal: false,
+      isDeploy: false,
+      deployData: [],
+      endDeploy: false,
     }
   },
   methods: {
@@ -129,11 +145,11 @@ export default {
       this.logins[1] = login
     },
 
-    copySite(item) {
+    copySite() {
       this.copyData['domain'] = this.domains[1];
       this.copyData['site'] = this.domains[1];
-      this.copyData['php'] = this.result[0] ? this.result[0]['in-site']['php / cgi'][0].trim() : '';
-      this.copyData['cgii'] = this.result[0] ? this.result[0]['in-site']['php / cgi'][1] ? 'да' : 'нет' : '';
+      this.copyData['php'] = this.result[0] && !this.result[0]['in-domain']['not-found'] ? this.result[0]['in-site']['php / cgi'][0] : '';
+      this.copyData['cgii'] = this.result[0] && !this.result[0]['in-domain']['not-found'] ? this.result[0]['in-site']['php / cgi'][1] ? 'да' : 'нет' : '';
       this.copyData['login'] = this.logins[1];
       this.copyData['domain-orig'] = this.domains[0];
       this.showCopyStartModal = true;
@@ -141,7 +157,14 @@ export default {
     getFileSites(fSiteData, reqCopyData) {
       this.fSites = fSiteData;
       this.readyCopyData = reqCopyData;
-    }
+    },
+
+    getDeplyData(data) {
+      this.endDeploy = false
+      if (data !== 'end-transmission') {
+        this.deployData = [...this.deployData, data];
+      } else this.endDeploy = true;
+    },
   }
 }
 </script>

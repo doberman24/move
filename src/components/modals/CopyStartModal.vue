@@ -22,7 +22,8 @@
               :class="key" 
               :domain="value"
               v-model="data[key]"
-            />
+              :disabled="key === 'domain-orig'"
+              />
           </label>
         </fieldset>
         <fieldset class="button-copy">
@@ -87,6 +88,7 @@ export default {
         isLoad = false;
         this.$emit('loading', isLoad);
         this.$emit('showMoveProccess');
+        this.$emit('deployModal');
         this.$emit('getFileSites', fSiteData, this.data);
       })
       .catch(error => {
