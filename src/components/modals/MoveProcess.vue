@@ -4,41 +4,29 @@
     <section>
       <section class="main-copy-modal">
         <h2 v-if="!isCopy && !isDeploy">Содержимое файла <b>"sites"</b>:</h2>
-        <h2 v-if="(isCopy && count < 1) || (isDeploy && !endDeploy)">Процесс копирования...</h2>
-        <h2 v-if="(count > 0) || (isDeploy && endDeploy)">Копирование завершено</h2>
+        <h2 v-if="(isCopy && !endCopy) || (isDeploy && !endDeploy)">Процесс копирования...</h2>
+        <h2 v-if="endCopy || (isDeploy && endDeploy)">Копирование завершено</h2>
         <section v-if="isDeploy" class="deploy">
           <pre v-for="chunk in checkDeploy()">{{ chunk }}</pre>
-          <div ref="refscroll" class="scroll"></div>
+          <div ref="deployscroll" class="scroll"></div>
         </section>
         <section v-if="!isDeploy" class="copy-prepare">
           <section v-if="!isCopy" class="sites">
           <pre>{{ checkCustomer() }}</pre>
           </section>
-          <section class="copy-iframe" ref="myframe">
-            <iframe v-if="isCopy" 
-              src=""
-              name="copy-iframe"
-              frameBorder="0"
-              class="copy-data"
-              width="800px"
-              height="500px"
-              @load="endTransmission"
-            >
-            </iframe>
-            <form @submit="moveFrame = true" action="http://localhost:3000/api/copy" method="post" target="copy-iframe">
-              <input type="hidden" name="domain-original" :value="readyCopyData['domain-orig']">
-              <input type="hidden" name="domain-target" :value="readyCopyData.site">
-              <button-element class="wait" v-show="!isCopy && !errorData" @click="isCopy = true">Начать копирование</button-element>
-            </form>
+          <section v-if="isCopy" class="copy">
+            <pre v-for="chunk in copyData">{{ chunk }}</pre>
+            <div ref="copyscroll" class="scroll"></div>
           </section>
         </section>
+        <button-element class="wait" v-show="!isCopy && !errorData && !isDeploy" @click="startCopy">Начать копирование</button-element>
         <button-element 
           class="wait" 
-          disabled v-if="(isCopy && count < 1 && !errorData) || (isDeploy && !endDeploy && !errorData)"
+          disabled v-if="(isCopy && !endCopy && !errorData) || (isDeploy && !endDeploy && !errorData)"
         >
           Идет копирование . . . 
         </button-element>
-        <button-element class="wait" @click="showQuestModal" v-if="(count > 0 && !errorData)">Развернуть сайт?</button-element>
+        <button-element class="wait" @click="showQuestModal" v-if="(endCopy && !errorData)">Развернуть сайт?</button-element>
         <button-element class="wait" @click="$emit('closeMoveProccess')" v-if="(isDeploy && endDeploy) || errorData">Закрыть</button-element>
       </section>
     </section>
@@ -64,13 +52,45 @@ export default {
       count: 0,
       isCopy: false,
       errorData: false,
+      copyData: [],
+      endCopy: false,
     }
   },
   methods: {
-    endTransmission() {
-      this.count++;
-      this.$refs.myframe.contentWindow?.scrollIntoView({behavior: 'smooth'});
+    async startCopy() {
+      this.isCopy = true;
+      let resData = {
+        domainOriginal: this.readyCopyData['domain-orig'],
+        domainTarget: this.readyCopyData.site,
+      };
+      let params = new URLSearchParams(resData).toString();
+      try {
+        const response = await fetch('http://localhost:3000/api/copy', {
+        // const response = await fetch('https://te-suto.ru/api', {
+          method: 'post',
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded'
+          },
+          body: params
+        });
+        const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+        while(true) {
+          this.endCopy = false;
+          const {value, done} = await reader.read();
+          if (done) {
+            this.endCopy = true;
+            break;
+          }
+          this.copyData = [...this.copyData, value];
+          this.$refs.copyscroll?.scrollIntoView();
+          if (value.includes('Cannot find domain') || value.includes('not linked to site')) this.errorData = true;
+        }      
+      } catch (error) {
+        this.copyData = error;
+        console.log(error);
+      }
     },
+    
     checkCustomer() {
       this.errorData = false;
       if (this.fSites.includes('error:')) this.errorData = true;
@@ -83,7 +103,7 @@ export default {
     checkDeploy() {
       this.errorData = false;
       if (this.deployData.includes('Error:')) this.errorData = true;
-      this.$refs.refscroll?.scrollIntoView();
+      this.$refs.deployscroll?.scrollIntoView();
       return this.deployData;
     },
   },
@@ -91,12 +111,6 @@ export default {
 </script>
   
 <style scoped>
-
-/* <iframe :src="`data:text/html,<pre> ${checkCustomer()} </pre>`" */
-
-  iframe {
-    overflow: hidden;
-  }
 
 .modal {
   top: 0;
@@ -145,6 +159,7 @@ h2 b {
 }
 
 .sites,
+.copy,
 .deploy {
   width: 800px;
   height: 500px;
@@ -152,7 +167,8 @@ h2 b {
   color: #8c91bd;
 }
 
-.deploy pre {
+.deploy pre,
+.copy pre {
   margin: 0;
 }
 </style>

@@ -50,7 +50,10 @@ export default {
         const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
         while(true) {
           const {value, done} = await reader.read();
-          if (done) break;
+          if (done) {
+            this.$emit('deployData', 'end-transmission');  
+            break;
+          }
           this.$emit('deployData', value);
         }      
       } catch (error) {

@@ -11,7 +11,7 @@
       @showMoveProccess="showMoveProccess = true"
       @getFileSites="getFileSites"
       @loading="loading"
-      @deployModal="{isDeploy = false; deployData = ''; endDeploy = false}"
+      @deployModal="{isDeploy = false; deployData = []; endDeploy = false}"
     />
     <move-process 
       v-if="showMoveProccess"
