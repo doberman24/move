@@ -76,7 +76,6 @@ export default {
       };
       let params = new URLSearchParams(resData).toString();
       fetch(`${process.env.VUE_APP_URL}/fsites`, {
-        // fetch('https://te-suto.ru/api/fsites', {
           method: 'post',
           headers: {
             'Content-Type': 'application/x-www-form-urlencoded'
