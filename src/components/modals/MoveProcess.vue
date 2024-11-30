@@ -65,8 +65,7 @@ export default {
       };
       let params = new URLSearchParams(resData).toString();
       try {
-        const response = await fetch('http://localhost:3000/api/copy', {
-        // const response = await fetch('https://te-suto.ru/api', {
+        const response = await fetch(`${process.env.VUE_APP_URL}/copy`, {
           method: 'post',
           headers: {
             'Content-Type': 'application/x-www-form-urlencoded'
@@ -84,7 +83,8 @@ export default {
           this.copyData = [...this.copyData, value];
           this.$refs.copyscroll?.scrollIntoView();
           if (value.includes('Cannot find domain') || value.includes('not linked to site')) this.errorData = true;
-        }      
+        }
+        this.$refs.copyscroll?.scrollIntoView();
       } catch (error) {
         this.copyData = error;
         console.log(error);

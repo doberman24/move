@@ -34,7 +34,6 @@ export default {
       // romashka-kirillovka.ru   krymgnn9
       // sitara.com               sitara
       // фмто.рф                  fmto19
-
       let isLoad = true;
       this.$emit('loading', isLoad);
       
@@ -43,11 +42,7 @@ export default {
           domain: item,
         };
         let params = new URLSearchParams(resData).toString();
-        // return fetch(`http://localhost:3000/api?domain=${item}`) 
-        // return fetch(`http://te-suto.ru/api?domain=${item}`)
-        // return fetch('http://localhost:3000/api', {
-        return fetch('http://localhost:3000/api', {
-        // return fetch('https://te-suto.ru/api', {
+        return fetch(process.env.VUE_APP_URL, {
           method: 'post',
           headers: {
             'Content-Type': 'application/x-www-form-urlencoded'

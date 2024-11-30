@@ -75,8 +75,8 @@ export default {
         login: this.data.login,
       };
       let params = new URLSearchParams(resData).toString();
-      fetch('http://localhost:3000/api/fsites', {
-        // fetch('https://te-suto.ru/api', {
+      fetch(`${process.env.VUE_APP_URL}/fsites`, {
+        // fetch('https://te-suto.ru/api/fsites', {
           method: 'post',
           headers: {
             'Content-Type': 'application/x-www-form-urlencoded'

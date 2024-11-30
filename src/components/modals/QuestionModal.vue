@@ -39,8 +39,7 @@ export default {
       };
       let params = new URLSearchParams(resData).toString();
       try {
-        const response = await fetch('http://localhost:3000/api/deploy', {
-        // const response = await fetch('https://te-suto.ru/api', {
+        const response = await fetch(`${process.env.VUE_APP_URL}/deploy`, {
           method: 'post',
           headers: {
             'Content-Type': 'application/x-www-form-urlencoded'
