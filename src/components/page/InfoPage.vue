@@ -147,11 +147,12 @@ export default {
 
     copySite() {
       this.copyData['domain'] = this.domains[1];
-      this.copyData['site'] = this.domains[1];
+      this.copyData['site'] = require('punycode').toASCII(this.domains[1]);
       this.copyData['php'] = this.result[0] && !this.result[0]['in-domain']['not-found'] ? this.result[0]['in-site']['php / cgi'][0] : '';
       this.copyData['cgii'] = this.result[0] && !this.result[0]['in-domain']['not-found'] ? this.result[0]['in-site']['php / cgi'][1] ? 'да' : 'нет' : '';
       this.copyData['login'] = this.logins[1];
       this.copyData['domain-orig'] = this.domains[0];
+      this.copyData['cms'] = this.result[0] && !this.result[0]['in-domain']['not-found'] ? this.result[0]['in-site']['cms'][0] : '';
       this.showCopyStartModal = true;
     },
     getFileSites(fSiteData, reqCopyData) {

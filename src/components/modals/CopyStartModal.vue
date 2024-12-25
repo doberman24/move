@@ -18,7 +18,7 @@
               key === 'login' ? 'Аккаунт' : '' ||
               key === 'domain-orig' ? 'Исходный домен' : ''
             }}
-            <input-element 
+            <input-element
               :class="key" 
               :domain="value"
               v-model="data[key]"
@@ -98,7 +98,7 @@ export default {
     },
 
     checkFillingFields() {
-      return Object.values(this.data).every(item => item);
+      return Object.values(this.data).slice(0, -1).every(item => item);
     },
   },
 }
@@ -162,6 +162,9 @@ label {
 }
 .label-cgii {
   padding-bottom: 20px;
+}
+.label-cms {
+  display: none;
 }
 
 .button-copy {

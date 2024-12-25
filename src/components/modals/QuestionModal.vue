@@ -5,7 +5,7 @@
     <section class="main-menu">
       <div class="question-deploy">
         <h4>Домен: <b>{{ readyCopyData.domain }}</b></h4>
-        <h4>Сайт: <b>{{ readyCopyData.site }}</b></h4>
+        <h4>Сайт: <b>{{ readyCopyData.site ? require('punycode').toASCII(readyCopyData.site) : '' }}</b></h4>
       </div>
       <div class="button-copy">
         <button-element @click="showMoveModal">
@@ -28,14 +28,23 @@ export default {
   props: {
     readyCopyData: Object,
   },
+  data() {
+    return {
+      cms: '',
+    }
+  },
   methods: {
     async showMoveModal() {
+      this.cms = this.readyCopyData.cms ? this.readyCopyData.cms : '',
       // let isDeploy = true;
       this.$emit('closeQuestModal');
       this.$emit('showMoveProccess');
       this.$emit('deployModal')
       let resData = {
         login: this.readyCopyData.login,
+        domainOriginal: this.readyCopyData['domain-orig'],
+        domainTarget: this.readyCopyData.domain,
+        isWordpress: this.cms.toLowerCase() === 'wordpress' ? 1 : '',
       };
       let params = new URLSearchParams(resData).toString();
       try {
@@ -56,7 +65,7 @@ export default {
           this.$emit('deployData', value);
         }      
       } catch (error) {
-        this.$emit('deployData', error);
+        this.$emit('deployData', 'TypeError: network error');
         console.log(error);
       }
     },    

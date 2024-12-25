@@ -80,7 +80,7 @@ export default {
             this.endCopy = true;
             break;
           }
-          this.copyData = [...this.copyData, value];
+          this.copyData = [...this.copyData, this.checkAnsiCar(value)];
           this.$refs.copyscroll?.scrollIntoView();
           if (value.includes('Cannot find domain') || value.includes('not linked to site')) this.errorData = true;
         }
@@ -91,10 +91,13 @@ export default {
       }
     },
     
+    checkAnsiCar(str) {
+      return str.replace(/[\u001b\u009b][[()#;?]*(?:[0-9]{1,4}(?:;[0-9]{0,4})*)?[0-9A-ORZcf-nqry=><]/g, '');
+    },
     checkCustomer() {
       this.errorData = false;
       if (this.fSites.includes('error:')) this.errorData = true;
-      return this.fSites;
+      return this.checkAnsiCar(this.fSites);
     },
     showQuestModal() {
       this.$emit('closeMoveProccess');
@@ -102,9 +105,10 @@ export default {
     },
     checkDeploy() {
       this.errorData = false;
-      if (this.deployData.includes('Error:')) this.errorData = true;
+      if (this.deployData.includes('Error:') || this.deployData.includes('TypeError: network error')) this.errorData = true;
       this.$refs.deployscroll?.scrollIntoView();
-      return this.deployData;
+      const correctDeployData = this.deployData.map(item => this.checkAnsiCar(item));
+      return correctDeployData;
     },
   },
 }
