@@ -1,39 +1,24 @@
 <template>
-  <div class="modal" 
-    :class="{'modal-active': isLoad}"
-  >
+  <!-- <div class="modal"> -->
     <div class="loader">
       <div class="inner one"></div>
       <div class="inner two"></div>
       <div class="inner three"></div>
     </div>
-  </div>
+  <!-- </div> -->
 </template>
-  
-<script>
-export default {
-  props: {
-    isLoad: Boolean,
-  },
-}
-</script>
   
 <style scoped>
 
-
-
-.modal {
+/* .modal {
   top: 0;
-  display: none;
+  display: flex;
   position: fixed;
   height: 100vh;
   width: 100vw;
   background-color: rgba(49, 49, 49, 0.6);
   z-index: 1;
-}
-.modal-active {
-  display: flex;
-}
+} */
 
 .loader {
   position: absolute;

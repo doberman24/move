@@ -1,6 +1,5 @@
 <template>
-  <div class="modal" @click.self="$emit('closeCopyStartModal')"
-  >
+  <div class="modal" @click.self="$emit('closeCopyStartModal')">
     <section class="main-copy-modal">
       <h2>Формирование файла <b>"sites"</b></h2>
       <form @submit.prevent class="info-copy-modal">
@@ -118,9 +117,6 @@ export default {
   z-index: 1;
   justify-content: center;
   align-items: center;
-}
-.modal-active {
-  display: flex;
 }
 
 .main-copy-modal {

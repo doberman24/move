@@ -1,23 +1,23 @@
 <template>
-<div class="modal">
-  <section class="main-copy-modal">
-    <h2>Развернуть сайт на аккаунте<br><b>{{ readyCopyData.login }}</b></h2>
-    <section class="main-menu">
-      <div class="question-deploy">
-        <h4>Домен: <b>{{ readyCopyData.domain }}</b></h4>
-        <h4>Сайт: <b>{{ readyCopyData.site ? require('punycode').toASCII(readyCopyData.site) : '' }}</b></h4>
-      </div>
-      <div class="button-copy">
-        <button-element @click="showMoveModal">
-          Да
-        </button-element>
-        <button-element @click="$emit('closeQuestModal')">
-          Нет
-        </button-element>
-      </div>
+  <div class="modal">
+    <section class="main-copy-modal">
+      <h2>Развернуть сайт на аккаунте<br><b>{{ readyCopyData.login }}</b></h2>
+      <section class="main-menu">
+        <div class="question-deploy">
+          <h4>Домен: <b>{{ readyCopyData.domain }}</b></h4>
+          <h4>Сайт: <b>{{ readyCopyData.site ? require('punycode').toASCII(readyCopyData.site) : '' }}</b></h4>
+        </div>
+        <div class="button-copy">
+          <button-element @click="showMoveModal">
+            Да
+          </button-element>
+          <button-element @click="$emit('closeQuestModal')">
+            Нет
+          </button-element>
+        </div>
+      </section>
     </section>
-  </section>
-</div>
+  </div>
 </template>
     
 <script>

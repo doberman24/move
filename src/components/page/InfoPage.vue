@@ -1,8 +1,7 @@
 <template>
   <main>
-    <loading 
-      :isLoad="isLoad"
-    />
+    <!-- <loading v-show="isLoad"
+    /> -->
     <copy-start-modal 
       v-show="showCopyStartModal"
       :showCopyStartModal="showCopyStartModal"
@@ -30,6 +29,12 @@
       @showMoveProccess="showMoveProccess = true"
       @deployModal="isDeploy = true"
       @deployData="getDeplyData"
+    />
+    <modal-block 
+      v-show="modal || isLoad"
+      :isLoad="isLoad"
+      @closeMainModal="modal = false"
+      @showMainModal="modal = true"
     />
     <form 
       @submit.prevent  
@@ -76,7 +81,7 @@
 </template>
 
 <script>
-//test
+import ModalBlock from '@/components/ModalBlock';
 import InputBlock from '@/components/InputBlock';
 import ButtonsBlock from '@/components/ButtonsBlock';
 import FullDomainBlock from '@/components/FullDomainBlock';
@@ -95,6 +100,7 @@ export default {
     CopyStartModal,
     MoveProcess,
     QuestionModal,
+    ModalBlock,
   },
   data() {
     return {
@@ -112,6 +118,8 @@ export default {
       isDeploy: false,
       deployData: [],
       endDeploy: false,
+
+      modal: false,
     }
   },
   methods: {

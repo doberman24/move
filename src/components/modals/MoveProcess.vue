@@ -1,6 +1,5 @@
 <template>
-  <div class="modal" @click.self="$emit('closeMoveProccess')"
-  >
+  <div class="modal" @click.self="$emit('closeMoveProccess')">
     <section>
       <section class="main-copy-modal">
         <h2 v-if="!isCopy && !isDeploy">Содержимое файла <b>"sites"</b>:</h2>
