@@ -21,6 +21,8 @@
 } */
 
 .loader {
+  height: 100vh;
+  width: 100vw;
   position: absolute;
   top: calc(50% - 150px);
   left: calc(50% - 150px);

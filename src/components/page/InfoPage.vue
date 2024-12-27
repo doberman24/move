@@ -2,7 +2,7 @@
   <main>
     <!-- <loading v-show="isLoad"
     /> -->
-    <copy-start-modal 
+    <!-- <copy-start-modal 
       v-show="showCopyStartModal"
       :showCopyStartModal="showCopyStartModal"
       :copyData="copyData"
@@ -11,8 +11,8 @@
       @getFileSites="getFileSites"
       @loading="loading"
       @deployModal="{isDeploy = false; deployData = []; endDeploy = false}"
-    />
-    <move-process 
+    /> -->
+    <!-- <move-process 
       v-if="showMoveProccess"
       @closeMoveProccess="showMoveProccess = false"
       :fSites="fSites"
@@ -29,12 +29,20 @@
       @showMoveProccess="showMoveProccess = true"
       @deployModal="isDeploy = true"
       @deployData="getDeplyData"
-    />
+    /> -->
     <modal-block 
-      v-show="modal || isLoad"
-      :isLoad="isLoad"
-      @closeMainModal="modal = false"
+      v-if="modal"
+      :typeModal="typeModal"
+      
+      @closeMainModal="{modal = false; typeModal = ''}"
+      @closeCurrentModal="typeModal = ''"
       @showMainModal="modal = true"
+
+      :showCopyStartModal="showCopyStartModal"
+      :copyData="copyData"
+      @loading="loading"
+      :logins="logins"
+
     />
     <form 
       @submit.prevent  
@@ -108,16 +116,17 @@ export default {
       domains: [],
       logins: [],
       error: '',
-      isLoad: false,
+      // isLoad: false,
       showCopyStartModal: false,
+      typeModal: '',
       showMoveProccess: false,
       copyData: {},
-      fSites: '',
-      readyCopyData: {},
-      questModal: false,
-      isDeploy: false,
-      deployData: [],
-      endDeploy: false,
+      // fSites: '',
+      // readyCopyData: {},
+      // questModal: false,
+      // isDeploy: false,
+      // deployData: [],
+      // endDeploy: false,
 
       modal: false,
     }
@@ -129,7 +138,9 @@ export default {
       this.result = data;
     },
     loading(isLoading) {
-      this.isLoad = isLoading;
+      // this.isLoad = isLoading;
+      this.modal = isLoading;
+      this.modal ? this.typeModal = 'load' : this.typeModal = '';
     },
     errorHandling(itemError) {
       this.error = itemError;
@@ -162,18 +173,21 @@ export default {
       this.copyData['domain-orig'] = this.domains[0];
       this.copyData['cms'] = this.result[0] && !this.result[0]['in-domain']['not-found'] ? this.result[0]['in-site']['cms'][0] : '';
       this.showCopyStartModal = true;
-    },
-    getFileSites(fSiteData, reqCopyData) {
-      this.fSites = fSiteData;
-      this.readyCopyData = reqCopyData;
-    },
+      this.modal = true;
+      this.typeModal = 'copy';
 
-    getDeplyData(data) {
-      this.endDeploy = false
-      if (data !== 'end-transmission') {
-        this.deployData = [...this.deployData, data];
-      } else this.endDeploy = true;
     },
+    // getFileSites(fSiteData, reqCopyData) {
+    //   this.fSites = fSiteData;
+    //   this.readyCopyData = reqCopyData;
+    // },
+
+    // getDeplyData(data) {
+    //   this.endDeploy = false
+    //   if (data !== 'end-transmission') {
+    //     this.deployData = [...this.deployData, data];
+    //   } else this.endDeploy = true;
+    // },
   }
 }
 </script>

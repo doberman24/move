@@ -1,23 +1,21 @@
 <template>
-  <div class="modal">
-    <section class="main-copy-modal">
-      <h2>Развернуть сайт на аккаунте<br><b>{{ readyCopyData.login }}</b></h2>
-      <section class="main-menu">
-        <div class="question-deploy">
-          <h4>Домен: <b>{{ readyCopyData.domain }}</b></h4>
-          <h4>Сайт: <b>{{ readyCopyData.site ? require('punycode').toASCII(readyCopyData.site) : '' }}</b></h4>
-        </div>
-        <div class="button-copy">
-          <button-element @click="showMoveModal">
-            Да
-          </button-element>
-          <button-element @click="$emit('closeQuestModal')">
-            Нет
-          </button-element>
-        </div>
-      </section>
+  <section class="question">
+    <h2>Развернуть сайт на аккаунте<br><b>{{ readyCopyData.login }}</b></h2>
+    <section class="main-menu">
+      <div class="question-deploy">
+        <h4>Домен: <b>{{ readyCopyData.domain }}</b></h4>
+        <h4>Сайт: <b>{{ readyCopyData.site ? require('punycode').toASCII(readyCopyData.site) : '' }}</b></h4>
+      </div>
+      <div class="button-copy">
+        <button-element @click="console.log('showMoveModal')">
+          Да
+        </button-element>
+        <button-element @click="$emit('closeModal')">
+          Нет
+        </button-element>
+      </div>
     </section>
-  </div>
+  </section>
 </template>
     
 <script>
@@ -75,32 +73,10 @@ export default {
   
 <style scoped>
 
-
-
-.modal {
-  top: 0;
-  display: flex;
-  position: fixed;
-  height: 100vh;
-  width: 100vw;
-  background-color: rgba(49, 49, 49, 0.6);
-  z-index: 2;
-  justify-content: center;
-  align-items: center;
-}
-
-.main-copy-modal {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  font-family: "Comfortaa", sans-serif;
-  background-color: #f3f3f3;
-  border-radius: 15px;
-  align-items: center;
-  color: #535886;
+.question {
   padding: 50px;
-  max-width: 900px;
+  border-radius: 15px;
+  background-color: #f3f3f3;
 }
 
 h2 {
