@@ -10,11 +10,10 @@
 </template>
     
 <script>
-import InputElement from '@/components/ui/InputElement.vue';
 import ButtonElement from '@/components/ui/ButtonElement';
 
 export default {
-  components: {InputElement, ButtonElement},
+  components: {ButtonElement},
   props: {
     fSites: String,
     readyCopyData: Object,

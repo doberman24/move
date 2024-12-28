@@ -16,11 +16,10 @@
 </template>
     
 <script>
-import InputElement from '@/components/ui/InputElement.vue';
 import ButtonElement from '@/components/ui/ButtonElement';
 
 export default {
-  components: {InputElement, ButtonElement},
+  components: {ButtonElement},
   props: {
     readyCopyData: Object,
   },
@@ -55,20 +54,18 @@ export default {
         });
         const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
         while(true) {
-          // this.isEndCopy = false;
           const {value, done} = await reader.read();
           if (done) {
             this.isEndCopy = true;
+            this.$refs.copyscroll?.scrollIntoView();
             break;
           }
           this.copyData = [...this.copyData, this.checkAnsiCar(value)];
           this.$refs.copyscroll?.scrollIntoView();
           if (value.includes('Cannot find domain') || value.includes('not linked to site')) {
-            this.errorData = true
-            this.isEndCopy = true;
-          };
+            this.errorData = true;
+          }
         }
-        this.$refs.copyscroll?.scrollIntoView();
       } catch (error) {
         this.errorData = true;
         this.isEndCopy = true;

@@ -10,23 +10,24 @@
         @loading="loading"
         @getFileSites="getFileSites"
         @showMoveProccess="showMoveProccess = true"
-        @deployModal="{isDeploy = false; deployData = []; endDeploy = false}"
       />
       <copy-run 
         v-if="showMoveProccess"
         @closeRun="closeModal"
         :fSites="fSites"
+        :isCreateFileSites="isCreateFileSites"
+        @createFileSites="isCreateFileSites = false"
         :readyCopyData="readyCopyData"
+        :isDeployProcess="isDeployProcess"
         @closeRunModal="showMoveProccess = false"
         @showQuestModal="questModal = true"
       />
       <question-modal 
-        v-show="questModal"
+        v-if="questModal"
         @closeModal="closeModal"
         :readyCopyData="readyCopyData"
-        @showMoveProccess="showMoveProccess = true"
-        @deployModal="isDeploy = true"
-        @deployData="getDeplyData"
+        @closeQuestModal="closeQuestModal"
+
       />
     </section>
   </div>
@@ -50,9 +51,8 @@ export default {
   },
   data() {
     return {
-      isDeploy: false,
-      deployData: [],
-      endDeploy: false,
+      isDeployProcess: false,
+      isCreateFileSites: true,
       load: false,
       fSites: '',
       readyCopyData: {},
@@ -74,13 +74,12 @@ export default {
       this.readyCopyData = reqCopyData;
     },
 
-    getDeplyData(data) {
-      this.endDeploy = false
-      if (data !== 'end-transmission') {
-        this.deployData = [...this.deployData, data];
-      } else this.endDeploy = true;
+    closeQuestModal() {
+      this.questModal = false; 
+      this.isDeployProcess = true; 
+      this.showMoveProccess = true;
+      this.isCreateFileSites = false;
     },
-
   },
 }
 </script>

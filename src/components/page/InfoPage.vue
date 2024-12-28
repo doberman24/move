@@ -1,48 +1,15 @@
 <template>
   <main>
-    <!-- <loading v-show="isLoad"
-    /> -->
-    <!-- <copy-start-modal 
-      v-show="showCopyStartModal"
-      :showCopyStartModal="showCopyStartModal"
-      :copyData="copyData"
-      @closeCopyStartModal="showCopyStartModal = false"
-      @showMoveProccess="showMoveProccess = true"
-      @getFileSites="getFileSites"
-      @loading="loading"
-      @deployModal="{isDeploy = false; deployData = []; endDeploy = false}"
-    /> -->
-    <!-- <move-process 
-      v-if="showMoveProccess"
-      @closeMoveProccess="showMoveProccess = false"
-      :fSites="fSites"
-      :readyCopyData="readyCopyData"
-      @showQuestModal="questModal = true"
-      :isDeploy="isDeploy"
-      :deployData="deployData"
-      :endDeploy="endDeploy"
-    />
-    <question-modal 
-      v-show="questModal"
-      @closeQuestModal="questModal = false"
-      :readyCopyData="readyCopyData"
-      @showMoveProccess="showMoveProccess = true"
-      @deployModal="isDeploy = true"
-      @deployData="getDeplyData"
-    /> -->
     <modal-block 
       v-if="modal"
       :typeModal="typeModal"
-      
       @closeMainModal="{modal = false; typeModal = ''}"
       @closeCurrentModal="typeModal = ''"
       @showMainModal="modal = true"
-
       :showCopyStartModal="showCopyStartModal"
       :copyData="copyData"
       @loading="loading"
       :logins="logins"
-
     />
     <form 
       @submit.prevent  
@@ -94,20 +61,12 @@ import InputBlock from '@/components/InputBlock';
 import ButtonsBlock from '@/components/ButtonsBlock';
 import FullDomainBlock from '@/components/FullDomainBlock';
 import EmptyBlock from '@/components/EmptyBlock';
-import Loading from '@/components/modals/Loading';
-import CopyStartModal from '@/components/modals/CopyStartModal';
-import MoveProcess from '@/components/modals/MoveProcess';
-import QuestionModal from '@/components/modals/QuestionModal.vue';
 export default {
   components: {
     InputBlock, 
     ButtonsBlock, 
     FullDomainBlock, 
-    Loading,
     EmptyBlock,
-    CopyStartModal,
-    MoveProcess,
-    QuestionModal,
     ModalBlock,
   },
   data() {
@@ -116,18 +75,9 @@ export default {
       domains: [],
       logins: [],
       error: '',
-      // isLoad: false,
       showCopyStartModal: false,
       typeModal: '',
-      showMoveProccess: false,
       copyData: {},
-      // fSites: '',
-      // readyCopyData: {},
-      // questModal: false,
-      // isDeploy: false,
-      // deployData: [],
-      // endDeploy: false,
-
       modal: false,
     }
   },
@@ -138,7 +88,6 @@ export default {
       this.result = data;
     },
     loading(isLoading) {
-      // this.isLoad = isLoading;
       this.modal = isLoading;
       this.modal ? this.typeModal = 'load' : this.typeModal = '';
     },
@@ -147,14 +96,12 @@ export default {
       console.log(this.error);
     },
 
-
     getSendDomainOrig(domain) {
       this.domains[0] = domain;
     },
     getInputLoginOrig(login) {
       this.logins[0] = login;
     },
-
 
     getSendDomainTarg(domain) {
       this.domains[1] = domain;
@@ -175,19 +122,7 @@ export default {
       this.showCopyStartModal = true;
       this.modal = true;
       this.typeModal = 'copy';
-
     },
-    // getFileSites(fSiteData, reqCopyData) {
-    //   this.fSites = fSiteData;
-    //   this.readyCopyData = reqCopyData;
-    // },
-
-    // getDeplyData(data) {
-    //   this.endDeploy = false
-    //   if (data !== 'end-transmission') {
-    //     this.deployData = [...this.deployData, data];
-    //   } else this.endDeploy = true;
-    // },
   }
 }
 </script>

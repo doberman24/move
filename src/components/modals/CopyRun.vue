@@ -4,9 +4,7 @@
       :fSites="fSites"
       :readyCopyData="readyCopyData"
       @closeMoveProccess="this.$emit('closeRun')"
-      @fillingCopyData="fillingCopyData"
-      @errorCopyData="errorCopyData"
-      @closeSites="{isCreateFileSites = false; isCopyProcess = true}"
+      @closeSites="closeSites"
     />
     <copy-process v-if="isCopyProcess" class="log"
       :readyCopyData="readyCopyData"
@@ -14,41 +12,41 @@
       @closeCopyProccess="this.$emit('closeRunModal')"
       @showQuestModal="this.$emit('showQuestModal')"
     />
+    <deploy-process v-if="isDeployProcess" class="log"
+      :readyCopyData="readyCopyData"
+      @closeMoveProccess="this.$emit('closeRun')"
+    />
   </section>
 </template>
     
 <script>
-import InputElement from '@/components/ui/InputElement.vue';
-import ButtonElement from '@/components/ui/ButtonElement';
-import CreateFileSites from '@/components/modals/CreateFileSites.vue';
-import CopyProcess from '@/components/modals/CopyProcess.vue';
+import CreateFileSites from '@/components/modals/CreateFileSites';
+import CopyProcess from '@/components/modals/CopyProcess';
+import DeployProcess from '@/components/modals/DeployProcess';
 
 export default {
   components: {
-    InputElement, 
-    ButtonElement,
     CreateFileSites,
     CopyProcess,
+    DeployProcess
   },
   props: {
     fSites: String,
     readyCopyData: Object,
+    isDeployProcess: Boolean,
+    isCreateFileSites: Boolean,
   },
   data() {
     return {
-      isCreateFileSites: true,
       isCopyProcess: false,
     }
   },
   methods: {
-    fillingCopyData(data) {
-      this.copyData = [...this.copyData, data];
-      console.log(this.copyData);
-    },
-    errorCopyData(error) {
-      this.copyData = error;
+    closeSites() {
+    this.$emit('createFileSites'); 
+    this.isCopyProcess = true;
     }
-  }
+  },
 }
 </script>
   

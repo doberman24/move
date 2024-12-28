@@ -79,7 +79,6 @@ export default {
         isLoad = false;
         this.$emit('loading', isLoad);
         this.$emit('showMoveProccess');
-        this.$emit('deployModal');
         this.$emit('getFileSites', fSiteData, this.data);
       })
       .catch(error => {
