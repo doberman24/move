@@ -8,9 +8,13 @@
     </section>
     <section class="button-control">
       <button-element class="wait" v-if="!isEndCopy && !errorData" disabled>Идет копирование . . .</button-element>
-      <button-element class="wait" v-if="isEndCopy" @click="startCopy">Повторить</button-element>
-      <button-element class="wait" v-if="isEndCopy && !errorData" @click="showQuestModal">Развернуть сайт</button-element>
-      <button-element class="wait" @click="$emit('closeMoveProccess')" v-if="errorData">Закрыть</button-element>
+      <button-element class="retry" v-if="isEndCopy" @click="startCopy">&#8635;</button-element>
+      <div class="button-close" v-if="errorData">
+        <button-element class="wait" @click="$emit('closeMoveProccess')">Закрыть</button-element>
+      </div>
+      <div class="button-deploy" v-if="isEndCopy && !errorData">
+        <button-element class="wait" @click="showQuestModal">Развернуть сайт</button-element>
+      </div>  
     </section>
   </section>
 </template>
@@ -60,11 +64,11 @@ export default {
             this.$refs.copyscroll?.scrollIntoView();
             break;
           }
-          this.copyData = [...this.copyData, this.checkAnsiCar(value)];
-          this.$refs.copyscroll?.scrollIntoView();
           if (value.includes('Cannot find domain') || value.includes('not linked to site')) {
             this.errorData = true;
           }
+          this.copyData = [...this.copyData, this.checkAnsiCar(value)];
+          this.$refs.copyscroll?.scrollIntoView();
         }
       } catch (error) {
         this.errorData = true;
@@ -88,6 +92,8 @@ export default {
 <style scoped>
 h2 {
   text-transform: uppercase;
+  width: 100%;
+  text-align: center;
 }
 
 .copy {
@@ -104,7 +110,32 @@ h2 {
 .wait {
   padding-left: 20px;
   padding-right: 20px;
-  margin-top: 30px;
+  height: fit-content;
+  justify-self: center;
+}
+
+.button-control {
+  display: flex;
+  height: 70px;
+  align-items: end;
+  justify-content: center;
+}
+
+.button-deploy,
+.button-close {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  margin-right: 40px;
+}
+
+.retry {
+  height: 38.5px;
+  width: 42px;
+  font-size: 1.8rem;
+  padding: 0;
+  line-height: 2rem;
+  margin: 0;
 }
 
 </style>

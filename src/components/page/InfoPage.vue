@@ -3,13 +3,11 @@
     <modal-block 
       v-if="modal"
       :typeModal="typeModal"
+      :copyData="copyData"
       @closeMainModal="{modal = false; typeModal = ''}"
       @closeCurrentModal="typeModal = ''"
       @showMainModal="modal = true"
-      :showCopyStartModal="showCopyStartModal"
-      :copyData="copyData"
       @loading="loading"
-      :logins="logins"
     />
     <form 
       @submit.prevent  

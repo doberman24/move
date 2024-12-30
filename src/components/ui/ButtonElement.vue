@@ -31,6 +31,7 @@ export default {
   
   button:focus   {
     outline: none;
+    /* border: 3px solid orange; */
   }
 
   button:active {

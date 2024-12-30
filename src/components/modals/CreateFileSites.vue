@@ -4,8 +4,10 @@
     <section class="sites">
       <pre>{{ checkCustomer() }}</pre>
     </section>
-    <button-element class="wait" v-if="!errorData" @click="this.$emit('closeSites');">Начать копирование</button-element>
-    <button-element class="wait" @click="$emit('closeMoveProccess')" v-if="errorData">Закрыть</button-element>
+    <section class="button-control">
+      <button-element class="wait" v-if="!errorData" @click="this.$emit('closeSites');">Начать копирование</button-element>
+      <button-element class="wait" @click="$emit('closeMoveProccess')" v-if="errorData">Закрыть</button-element>
+    </section>
   </section>
 </template>
     
@@ -49,7 +51,24 @@ export default {
 .wait {
   padding-left: 20px;
   padding-right: 20px;
-  margin-top: 30px;
+  width: fit-content;
+}
+
+h2 {
+  text-transform: uppercase;
+  width: 100%;
+  text-align: center;
+}
+
+h2 b {
+  text-transform: lowercase;
+}
+
+.button-control {
+  display: flex;
+  height: 70px;
+  align-items: end;
+  justify-content: center;
 }
 
 </style>

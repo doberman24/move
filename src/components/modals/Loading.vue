@@ -1,24 +1,12 @@
 <template>
-  <!-- <div class="modal"> -->
-    <div class="loader">
-      <div class="inner one"></div>
-      <div class="inner two"></div>
-      <div class="inner three"></div>
-    </div>
-  <!-- </div> -->
+  <div class="loader">
+    <div class="inner one"></div>
+    <div class="inner two"></div>
+    <div class="inner three"></div>
+  </div>
 </template>
   
 <style scoped>
-
-/* .modal {
-  top: 0;
-  display: flex;
-  position: fixed;
-  height: 100vh;
-  width: 100vw;
-  background-color: rgba(49, 49, 49, 0.6);
-  z-index: 1;
-} */
 
 .loader {
   height: 100vh;

@@ -1,6 +1,6 @@
 <template>
   <div class="modal">
-    <section class="main-copy-modal" @click.self="$emit('closeMainModal')">
+    <section class="main-copy-modal" @click.self="closeAllModal">
       <loading v-if="typeModal === 'load' || load"/>
       <copy-start 
         v-show="typeModal === 'copy'" 
@@ -65,6 +65,11 @@ export default {
       this.$emit('closeMainModal');
     },
 
+    closeAllModal() {
+      if (this.typeModal !== 'load' && !this.load)
+        this.$emit('closeMainModal');
+    },
+
     loading(isLoad) {
       this.load = isLoad;
     },
@@ -83,6 +88,14 @@ export default {
   },
 }
 </script>
+
+<style>
+
+.test {
+  color: red;
+}
+
+</style>
 
 <style scoped>
 .modal {

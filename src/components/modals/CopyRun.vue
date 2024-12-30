@@ -64,21 +64,12 @@ export default {
 .log {
   display: flex;
   flex-direction: column;
-  align-items: center;
 }
 
 .wait {
   padding-left: 20px;
   padding-right: 20px;
   margin-top: 30px;
-}
-
-h2 {
-  text-transform: uppercase;
-}
-
-h2 b {
-  text-transform: lowercase;
 }
 
 </style>

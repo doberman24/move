@@ -3,13 +3,15 @@
     <h2 v-if="!isEndDeploy">Процесс копирования...</h2>
     <h2 v-if="isEndDeploy">Копирование завершено</h2>
     <section class="deploy">
-      <pre v-for="chunk in deployData">{{ chunk }}</pre>
+      <pre v-html="deployData"></pre>
       <div ref="deployscroll" class="scroll"></div>
     </section>
     <section class="button-control">
       <button-element class="wait" v-if="!isEndDeploy && !errorData" disabled>Идет копирование . . .</button-element>
-      <button-element class="wait" v-if="errorData" @click="startDeploy">Повторить</button-element>
-      <button-element class="wait" @click="$emit('closeMoveProccess')" v-if="errorData || isEndDeploy">Закрыть</button-element>
+      <button-element class="retry" v-if="errorData" @click="startDeploy">&#8635;</button-element>
+      <div class="button-close" v-if="errorData || isEndDeploy">
+        <button-element class="wait" @click="$emit('closeMoveProccess')">Закрыть</button-element>
+      </div>
     </section>
   </section>
 </template>
@@ -25,7 +27,7 @@ export default {
   data() {
     return {
       errorData: false,
-      deployData: [],
+      deployData: '',
       isEndDeploy: false,
       cms: '',
     }
@@ -63,7 +65,8 @@ export default {
             this.$refs.deployscroll?.scrollIntoView();
             break;
           }
-          this.deployData = [...this.deployData, this.checkAnsiCar(value)];
+          // this.deployData = [...this.deployData, this.checkAnsiCar(value)];
+          this.deployData += this.checkAnsiCar(value);
           this.$refs.deployscroll?.scrollIntoView();
           if (this.checkAnsiCar(value).includes('Error:')) {
             this.errorData = true;
@@ -72,7 +75,8 @@ export default {
       } catch (error) {
         this.errorData = true;
         this.isEndDeploy = true;
-        this.deployData = [...this.deployData, error];
+        // this.deployData = [...this.deployData, error];
+        this.deployData += error;
         console.log(error);
       }
     },    
@@ -86,6 +90,8 @@ export default {
 <style scoped>
 h2 {
   text-transform: uppercase;
+  width: 100%;
+  text-align: center;
 }
 
 .deploy {
@@ -102,7 +108,30 @@ h2 {
 .wait {
   padding-left: 20px;
   padding-right: 20px;
-  margin-top: 30px;
+  height: fit-content;
+  justify-self: center;
+}
+
+.button-control {
+  display: flex;
+  height: 70px;
+  align-items: end;
+  justify-content: center;
+}
+
+.button-close {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  margin-right: 40px;
+}
+
+.retry {
+  height: fit-content;
+  font-size: 1.8rem;
+  padding: 0 4.75px 0 4.75px;
+  line-height: 2rem;
+  margin: 0;
 }
 
 </style>
