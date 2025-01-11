@@ -4,6 +4,7 @@
       v-if="modal"
       :typeModal="typeModal"
       :copyData="copyData"
+      :moveData="moveData"
       @closeMainModal="{modal = false; typeModal = ''}"
       @closeCurrentModal="typeModal = ''"
       @showMainModal="modal = true"
@@ -24,6 +25,7 @@
       <buttons-block 
         @check="chekDomain" 
         @copy="copySite"
+        @move="moveSite"
         :domains="domains"
         :logins="logins"
         @error="errorHandling"
@@ -76,6 +78,7 @@ export default {
       showCopyStartModal: false,
       typeModal: '',
       copyData: {},
+      moveData: {},
       modal: false,
     }
   },
@@ -117,9 +120,19 @@ export default {
       this.copyData['login'] = this.logins[1];
       this.copyData['domain-orig'] = this.domains[0];
       this.copyData['cms'] = this.result[0] && !this.result[0]['in-domain']['not-found'] ? this.result[0]['in-site']['cms'][0] : '';
-      this.showCopyStartModal = true;
+      // this.showCopyStartModal = true;
       this.modal = true;
       this.typeModal = 'copy';
+    },
+
+    moveSite() {
+      console.log('Перенос');
+      this.moveData['domain-orig'] = this.domains[0];
+      this.moveData['domain-targ'] = this.domains[1];
+      this.moveData['login-orig'] = this.logins[0];
+      this.moveData['login-targ'] = this.logins[1];
+      this.modal = true;
+      this.typeModal = 'move';
     },
   }
 }

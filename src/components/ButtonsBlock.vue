@@ -11,7 +11,7 @@
       Копирование
     </ButtonElement>
     <ButtonElement :disabled="!(domains[0] && (domains[1] || logins[1]))"
-      @click="startMove"
+      @click="$emit('move')"
     >
       Перенос
     </ButtonElement>
@@ -99,7 +99,6 @@ export default {
       this.$emit('copy');
     },
     startMove() {
-      console.log('Перенос');
     },
   }
 }

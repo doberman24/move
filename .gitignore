@@ -1,3 +1,4 @@
+/tasks.txt
 .DS_Store
 node_modules
 /dist
@@ -6,7 +7,6 @@ node_modules
 .env
 .env.local
 .env.*.local
-tasks.txt
 
 # Log files
 npm-debug.log*

@@ -11,6 +11,14 @@
         @getFileSites="getFileSites"
         @showMoveProccess="showMoveProccess = true"
       />
+      <move-start 
+        v-show="typeModal === 'move'" 
+        :moveData="moveData" 
+        @closeModal="closeModal"
+        @closeCopyStartModal="$emit('closeCurrentModal')"
+        @loading="loading"
+        @showMoveProccess="showMoveProccess = true"
+      />
       <copy-run 
         v-if="showMoveProccess"
         @closeRun="closeModal"
@@ -38,15 +46,18 @@ import Loading from '@/components/modals/Loading';
 import CopyStart from '@/components/modals/CopyStart';
 import CopyRun from '@/components/modals/CopyRun';
 import QuestionModal from '@/components/modals/QuestionModal.vue';
+import MoveStart from '@/components/modals/MoveStart.vue';
 export default {
   components: {
     Loading,
     CopyStart,
     CopyRun,
-    QuestionModal
+    QuestionModal,
+    MoveStart
   },
   props: {
     copyData: Object,
+    moveData: Object,
     typeModal: String,
   },
   data() {
