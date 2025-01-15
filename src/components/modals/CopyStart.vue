@@ -8,7 +8,7 @@
           :class="`label-${key}`"
         >
           {{ 
-            key === 'domain' ? 'Целевой домен' : '' || 
+            key === 'domain-targ' ? 'Целевой домен' : '' || 
             key === 'site' ? 'Целевой сайт' : '' ||
             key === 'php' ? 'Версия PHP' : '' ||
             key === 'cgii' ? 'CGI включено? Да/Нет' : '' ||
@@ -59,7 +59,7 @@ export default {
       this.$emit('loading', isLoad);
 
       let resData = {
-        domain: this.data.domain,
+        domain: this.data['domain-targ'],
         site: this.data.site,
         php: this.data.php,
         cgi: this.data.cgii === 'да' ? 1 : 0,
@@ -111,7 +111,7 @@ label {
   padding-top: 10px;
   padding-bottom: 10px;
 }
-.domain,
+.domain-targ,
 .domain-orig,
 .site,
 .login {

@@ -113,7 +113,7 @@ export default {
     },
 
     copySite() {
-      this.copyData['domain'] = this.domains[1];
+      this.copyData['domain-targ'] = this.domains[1];
       this.copyData['site'] = require('punycode').toASCII(this.domains[1]);
       this.copyData['php'] = this.result[0] && !this.result[0]['in-domain']['not-found'] ? this.result[0]['in-site']['php / cgi'][0] : '';
       this.copyData['cgii'] = this.result[0] && !this.result[0]['in-domain']['not-found'] ? this.result[0]['in-site']['php / cgi'][1] ? 'да' : 'нет' : '';
@@ -126,11 +126,9 @@ export default {
     },
 
     moveSite() {
-      console.log('Перенос');
       this.moveData['domain-orig'] = this.domains[0];
-      this.moveData['domain-targ'] = this.domains[1];
-      this.moveData['login-orig'] = this.logins[0];
-      this.moveData['login-targ'] = this.logins[1];
+      this.moveData['domain-targ'] = this.domains[1] ? this.domains[1] : this.domains[0];
+      this.moveData['login'] = this.logins[1];
       this.modal = true;
       this.typeModal = 'move';
     },

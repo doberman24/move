@@ -15,9 +15,7 @@
         v-show="typeModal === 'move'" 
         :moveData="moveData" 
         @closeModal="closeModal"
-        @closeCopyStartModal="$emit('closeCurrentModal')"
-        @loading="loading"
-        @showMoveProccess="showMoveProccess = true"
+        @closeCopyStartModal="closeMoveStartModal"
       />
       <copy-run 
         v-if="showMoveProccess"
@@ -27,6 +25,7 @@
         @createFileSites="isCreateFileSites = false"
         :readyCopyData="readyCopyData"
         :isDeployProcess="isDeployProcess"
+        :isMoveProcess="isMoveProcess"
         @closeRunModal="showMoveProccess = false"
         @showQuestModal="questModal = true"
       />
@@ -64,6 +63,7 @@ export default {
     return {
       isDeployProcess: false,
       isCreateFileSites: true,
+      isMoveProcess: false,
       load: false,
       fSites: '',
       readyCopyData: {},
@@ -95,6 +95,13 @@ export default {
       this.isDeployProcess = true; 
       this.showMoveProccess = true;
       this.isCreateFileSites = false;
+    },
+    closeMoveStartModal(data) {
+      this.$emit('closeCurrentModal');
+      this.isMoveProcess = true; 
+      this.showMoveProccess = true;
+      this.isCreateFileSites = false;
+      this.readyCopyData = data;
     },
   },
 }

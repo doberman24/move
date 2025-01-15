@@ -43,10 +43,19 @@ export default {
       this.copyData = [];
       this.isEndCopy = false;
       this.errorData = false;
-      let resData = {
-        domainOriginal: this.readyCopyData['domain-orig'],
-        domainTarget: this.readyCopyData.site,
-      };
+      let resData = {};
+      if (Object.keys(this.readyCopyData).length > 3) {
+        resData = {
+          domainOriginal: this.readyCopyData['domain-orig'],
+          domainTarget: this.readyCopyData.site,
+        };
+      } else {
+        resData = {
+          domainOriginal: this.readyCopyData['domain-orig'],
+          login: this.readyCopyData.login,
+          domainTarget: this.readyCopyData['domain-targ'],
+        };
+      }
       let params = new URLSearchParams(resData).toString();
       try {
         const response = await fetch(`${process.env.VUE_APP_URL}/copy`, {

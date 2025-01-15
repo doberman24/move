@@ -45,7 +45,7 @@ export default {
       let resData = {
         login: this.readyCopyData.login,
         domainOriginal: this.readyCopyData['domain-orig'],
-        domainTarget: this.readyCopyData.domain,
+        domainTarget: this.readyCopyData['domain-targ'],
         isWordpress: this.cms.toLowerCase() === 'wordpress' ? 1 : '',
       };
       let params = new URLSearchParams(resData).toString();

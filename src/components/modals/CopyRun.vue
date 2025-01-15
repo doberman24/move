@@ -6,7 +6,7 @@
       @closeMoveProccess="this.$emit('closeRun')"
       @closeSites="closeSites"
     />
-    <copy-process v-if="isCopyProcess" class="log"
+    <copy-process v-if="isCopyProcess || isMoveProcess" class="log"
       :readyCopyData="readyCopyData"
       @closeMoveProccess="this.$emit('closeRun')"
       @closeCopyProccess="this.$emit('closeRunModal')"
@@ -35,6 +35,7 @@ export default {
     readyCopyData: Object,
     isDeployProcess: Boolean,
     isCreateFileSites: Boolean,
+    isMoveProcess: Boolean,
   },
   data() {
     return {

@@ -3,8 +3,8 @@
     <h2>Развернуть сайт на аккаунте<br><b>{{ readyCopyData.login }}</b></h2>
     <section class="main-menu">
       <div class="question-deploy">
-        <h4>Домен: <b>{{ readyCopyData.domain }}</b></h4>
-        <h4>Сайт: <b>{{ readyCopyData.site ? require('punycode').toASCII(readyCopyData.site) : '' }}</b></h4>
+        <h4>Домен: <b>{{ domainTarg }}</b></h4>
+        <h4>Сайт: <b>{{ site }}</b></h4>
       </div>
       <div class="button-copy">
         <button-element @click="this.$emit('closeQuestModal')">Да</button-element>
@@ -20,6 +20,13 @@ export default {
   components: {ButtonElement},
   props: {
     readyCopyData: Object,
+  },
+  data() {
+    return {
+      domainTarg: this.readyCopyData['domain-targ'],
+      domainOrig: this.readyCopyData['domain-orig'],
+      site: this.readyCopyData.site,
+    }
   },
 }
 </script>
