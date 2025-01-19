@@ -27,14 +27,16 @@
         :isDeployProcess="isDeployProcess"
         :isMoveProcess="isMoveProcess"
         @closeRunModal="showMoveProccess = false"
-        @showQuestModal="questModal = true"
+        @showQuestModal="showQuestModal"
+        @getDeployData="getDeployData"
       />
       <question-modal 
         v-if="questModal"
         @closeModal="closeModal"
         :readyCopyData="readyCopyData"
         @closeQuestModal="closeQuestModal"
-
+        :getDataForDeploy="getDataForDeploy"
+        @retryGetData="getDeployData"
       />
     </section>
   </div>
@@ -69,6 +71,7 @@ export default {
       readyCopyData: {},
       showMoveProccess: false,
       questModal: false,
+      getDataForDeploy: [],
     }
   },
   methods: {
@@ -96,6 +99,10 @@ export default {
       this.showMoveProccess = true;
       this.isCreateFileSites = false;
     },
+    showQuestModal(data) {
+      this.questModal = true;
+      this.getDataForDeploy = data;
+    },
     closeMoveStartModal(data) {
       this.$emit('closeCurrentModal');
       this.isMoveProcess = true; 
@@ -103,6 +110,35 @@ export default {
       this.isCreateFileSites = false;
       this.readyCopyData = data;
     },
+
+    getDeployData() {
+      this.questModal = false;
+      this.load = true;
+
+      let resData = {
+        login: this.readyCopyData.login,
+      };
+      let params = new URLSearchParams(resData).toString();
+      fetch(`${process.env.VUE_APP_URL}/info`, {
+          method: 'post',
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded'
+          },
+          body: params
+      })
+      .then(response => response.json())
+      .then(infoData => {
+        this.load = false;
+        this.questModal = true;
+        this.getDataForDeploy = JSON.parse(infoData);
+      })
+      .catch(error => {
+        this.load = false;
+        console.log(error);
+        this.$emit('closeMainModal');
+      });
+
+    }
   },
 }
 </script>

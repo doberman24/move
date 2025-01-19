@@ -13,7 +13,11 @@
 
 <script>
 export default {
-    
+  // methods: {
+  //   testFunc() {
+  //     console.log('test function');
+  //   }
+  // }
 }
 </script>
 

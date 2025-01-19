@@ -88,8 +88,8 @@ export default {
     },
 
     showQuestModal() {
+      this.$emit('getDeployData');
       this.$emit('closeCopyProccess');
-      this.$emit('showQuestModal')
     },
   },
   mounted() {

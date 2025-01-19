@@ -52,11 +52,6 @@ export default {
       data: this.moveData,
     }
   },
-  methods: {
-    continueCopy() {
-      console.log(this.moveData);
-    },
-  },
 }
 </script>
   

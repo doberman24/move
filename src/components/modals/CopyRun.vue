@@ -1,16 +1,16 @@
 <template>
-  <section class="run">
+  <section v-show="isDataForDeploy" class="run">
     <create-file-sites v-if="isCreateFileSites" class="log"
       :fSites="fSites"
       :readyCopyData="readyCopyData"
-      @closeMoveProccess="this.$emit('closeRun')"
+      @closeMoveProccess="$emit('closeRun')"
       @closeSites="closeSites"
     />
     <copy-process v-if="isCopyProcess || isMoveProcess" class="log"
       :readyCopyData="readyCopyData"
-      @closeMoveProccess="this.$emit('closeRun')"
-      @closeCopyProccess="this.$emit('closeRunModal')"
-      @showQuestModal="this.$emit('showQuestModal')"
+      @closeMoveProccess="$emit('closeRun')"
+      @getDeployData="$emit('getDeployData')"
+      @closeCopyProccess="$emit('closeRunModal')"
     />
     <deploy-process v-if="isDeployProcess" class="log"
       :readyCopyData="readyCopyData"
@@ -40,13 +40,17 @@ export default {
   data() {
     return {
       isCopyProcess: false,
+      isDataForDeploy: true,
     }
   },
   methods: {
     closeSites() {
     this.$emit('createFileSites'); 
     this.isCopyProcess = true;
-    }
+    },
+    showQuestModal(data) {
+      this.$emit('showQuestModal', data);
+    },
   },
 }
 </script>
