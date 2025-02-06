@@ -73,7 +73,7 @@ export default {
             this.$refs.copyscroll?.scrollIntoView();
             break;
           }
-          if (value.includes('Cannot find domain') || value.includes('not linked to site')) {
+          if (value.includes('Cannot find domain') || value.includes('not linked to site') || value.includes('has other linked domains')) {
             this.errorData = true;
           }
           this.copyData = [...this.copyData, this.checkAnsiCar(value)];

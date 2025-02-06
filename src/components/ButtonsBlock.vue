@@ -6,7 +6,7 @@
       Проверка
     </ButtonElement>
     <ButtonElement :disabled="!(domains[0] && domains[1])"
-      @click="startCopy"
+      @click="$emit('copy')"
     >
       Копирование
     </ButtonElement>
@@ -29,11 +29,6 @@ export default {
 
   methods: {
     startChek() {
-      // kuprinn.com              kuprinn
-      // tsxr-volg.ru             svv719ze
-      // romashka-kirillovka.ru   krymgnn9
-      // sitara.com               sitara
-      // фмто.рф                  fmto19
       let isLoad = true;
       this.$emit('loading', isLoad);
       
@@ -96,7 +91,6 @@ export default {
       // });
     },
     startCopy() {
-      this.$emit('copy');
     },
     startMove() {
     },
@@ -111,14 +105,4 @@ fieldset {
   gap: 15px;
 }
 
-/* button:disabled {
-  opacity: 40%;
-}
-button:disabled:hover,
-button:disabled:active {
-  border-color: inherit;
-  background-color: inherit;
-  color: inherit;
-  cursor: inherit;
-} */
 </style>

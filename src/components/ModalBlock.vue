@@ -26,9 +26,9 @@
         :readyCopyData="readyCopyData"
         :isDeployProcess="isDeployProcess"
         :isMoveProcess="isMoveProcess"
-        @closeRunModal="showMoveProccess = false"
-        @showQuestModal="showQuestModal"
+        @closeRunModal="{showMoveProccess = false; isMoveProcess = false}"
         @getDeployData="getDeployData"
+        :nameProcess="nameProcess"
       />
       <question-modal 
         v-if="questModal"
@@ -72,6 +72,7 @@ export default {
       showMoveProccess: false,
       questModal: false,
       getDataForDeploy: [],
+      nameProcess: this.typeModal
     }
   },
   methods: {
@@ -95,13 +96,9 @@ export default {
 
     closeQuestModal() {
       this.questModal = false; 
-      this.isDeployProcess = true; 
       this.showMoveProccess = true;
+      this.isDeployProcess = true; 
       this.isCreateFileSites = false;
-    },
-    showQuestModal(data) {
-      this.questModal = true;
-      this.getDataForDeploy = data;
     },
     closeMoveStartModal(data) {
       this.$emit('closeCurrentModal');

@@ -23,6 +23,7 @@ export default {
   components: {ButtonElement},
   props: {
     readyCopyData: Object,
+    nameProcess: String,
   },
   data() {
     return {
@@ -46,7 +47,7 @@ export default {
         login: this.readyCopyData.login,
         domainOriginal: this.readyCopyData['domain-orig'],
         domainTarget: this.readyCopyData['domain-targ'],
-        isWordpress: this.cms.toLowerCase() === 'wordpress' ? 1 : '',
+        nameProcess: this.nameProcess,
       };
       let params = new URLSearchParams(resData).toString();
       try {

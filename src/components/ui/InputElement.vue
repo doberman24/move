@@ -20,7 +20,7 @@ export default {
   },
   methods: {
     checkInput() {
-      let regexp = /[^a-zA-Zа-яА-Я\-_\.0-9]/g;
+      let regexp = /[^a-zA-Zа-яА-Я\-_ё\.0-9]/g;
       this.dataInput = this.dataInput.toLowerCase();
       this.dataInput = this.dataInput.replace(/^\/|\/$|\/\s|\/\?/g, '').split('/').pop().split(':')[0];
       if (regexp.test(this.dataInput)) {

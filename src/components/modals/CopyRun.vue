@@ -15,6 +15,7 @@
     <deploy-process v-if="isDeployProcess" class="log"
       :readyCopyData="readyCopyData"
       @closeMoveProccess="this.$emit('closeRun')"
+      :nameProcess="nameProcess"
     />
   </section>
 </template>
@@ -36,6 +37,7 @@ export default {
     isDeployProcess: Boolean,
     isCreateFileSites: Boolean,
     isMoveProcess: Boolean,
+    nameProcess: String,
   },
   data() {
     return {
@@ -47,9 +49,6 @@ export default {
     closeSites() {
     this.$emit('createFileSites'); 
     this.isCopyProcess = true;
-    },
-    showQuestModal(data) {
-      this.$emit('showQuestModal', data);
     },
   },
 }

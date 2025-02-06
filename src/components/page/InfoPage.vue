@@ -120,7 +120,6 @@ export default {
       this.copyData['login'] = this.logins[1];
       this.copyData['domain-orig'] = this.domains[0];
       this.copyData['cms'] = this.result[0] && !this.result[0]['in-domain']['not-found'] ? this.result[0]['in-site']['cms'][0] : '';
-      // this.showCopyStartModal = true;
       this.modal = true;
       this.typeModal = 'copy';
     },
