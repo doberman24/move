@@ -5,6 +5,7 @@
       'domain': isDomain, 
       'site': !isDomain, 
       'normal-highlight': isLogin && title === 'логин' || blockList(),
+      'services' : title === 'service',
     }"
   >
     <div v-if="
@@ -22,7 +23,7 @@
       class="description" 
       :class="{
         'files-description': title === 'структура',
-        'no-beget-records': begetRecord(),
+        'no-beget-records': begetRecord() || !isOur,
         'incorrect-data': siteNotLink(),
         'normal-highlight': title === 'домен',
         'block-list': blockList(),
@@ -38,13 +39,13 @@
           :key="count"
           :class="{ 
             'color-highlight': item === 'Есть' || cmsYes(),
-            'flags': item === 'VPS',
+            'flags': item === 'VPS' || dedic === 'dedic',
             'flags block': item === 'blocked',
             'color-aux': auxInfo(),
             'db': db(),
           }"
         >
-          {{ title !== 'структура' ? item : '' }}
+          {{ title !== 'структура' ? aRec(title, item) : '' }}
           <ul class="files"
             v-if="title === 'структура'">
             <file-list 
@@ -77,6 +78,13 @@ export default {
     isLogin: Boolean,
     cms: Boolean,
   },
+  data() {
+    return {
+      isOur: true,
+      dedic: '',
+      mainCount: 0,
+    }
+  },
   methods: {
     begetRecord() {
       if (this.description[0] && this.title === 'ns-записи' && !this.description.join(',').includes('beget')) return true;
@@ -102,6 +110,18 @@ export default {
       if (this.description[0] && this.title === 'база данных') return true;
       return false;
     },
+    
+    aRec(title, item) {
+      if (title === 'а-запись') {
+        return Object.entries(item).map(([record, our]) => {
+          this.isOur = our === 'yes';
+          console.log(record);
+          return record;
+        }).join();
+      }
+      // console.log(item);
+      return item;
+    }
   },
 }
 </script>
@@ -226,6 +246,10 @@ export default {
 
 .no-data {
   color: red;
+}
+
+.services {
+  display: none;
 }
 
 </style>

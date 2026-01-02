@@ -34,7 +34,7 @@ export default {
   },
   methods: {
     isDomain() {
-      if (this.domainInfo['домен']) return true;
+      if (this.domainInfo['домен'] || this.domainInfo['not-found']) return true;
       return false;
     },
     isLogin() {
@@ -92,7 +92,7 @@ h4 {
 .not-found {
   font-family: "Play", sans-serif;
   display: flex;
-  padding: 50px 0 50px 0;
+  padding: 128px 0 128px 0;
   align-items: center;
   font-size: 2rem;
   color: red;
