@@ -5,7 +5,7 @@
         <img src="@/img/logo.png" height="60px" alt="logo" />
       </div>
       <div class="ldap">
-        <p>@support-console.beget</p>
+        <p>@su * * * * * * * * * et</p>
       </div>
     </nav>
   </header>
@@ -13,11 +13,7 @@
 
 <script>
 export default {
-  // methods: {
-  //   testFunc() {
-  //     console.log('test function');
-  //   }
-  // }
+
 }
 </script>
 
